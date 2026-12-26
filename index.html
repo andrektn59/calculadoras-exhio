@@ -77,7 +77,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,t
 
 <section id="v-refino" hidden><h2>Quanto o refino melhora</h2><p>Cada refino aumenta 5% do valor do item. O máximo é o refino 5.</p>
 <div class="two"><label for="rv"><span>Valor no item, sem refino</span><input id="rv" inputmode="decimal"></label></div>
-<div class="res" id="rr" aria-live="polite"></div><p class="s">Os 5% são do site oficial, de 2020. Aqui cada refino soma 5% do valor original.</p></section>
+<div class="res" id="rr" aria-live="polite"></div><p class="s">Os 5% são do site oficial, de 2020. Aqui cada refino soma 5% do valor original. Dois itens iguais com o mesmo refino viram um do refino seguinte, então a conta de itens parte do refino 0 e não usa ouro nem moedas.</p></section>
 </main>
 <style>
 footer{background:var(--soft);padding-block:20px}
@@ -136,7 +136,7 @@ function eq(){const f=S.f,L=[1,2,3,4,5,6].map(i=>[i,Math.floor(num(f['e'+i]))]).
  $('ec').innerHTML=!m?big('XP em equipe','Coloque a XP do monstro',''):big(`${k} ${k>1?'pessoas':'pessoa'}, ${b?'com '+P(b)+' de bônus':'sem bônus'}`,nf(e)+' de XP para cada',[`Sozinho você ganharia ${nf(m)}.`,k>1&&e&&`Em equipe vale a pena se vocês matarem pelo menos <b>${nf(m/e,1)} vezes</b> mais rápido.`,g&&k>1&&(d>=-1?`Pela XP que você recebeu, o bônus do jogo é de cerca de <b>${P(Math.max(0,d))}</b>.`:'A XP que você recebeu é menor que a divisão simples. Confira a XP do monstro e quantos são na equipe.')].filter(Boolean).join(' '))}
 function dp(){const p=Math.min(100,num(S.f.oc))/100,k=num(S.f.ok),q=t=>p>=1?1:p<=0?0:Math.ceil(Math.log(1-t)/Math.log(1-p));
  $('or').innerHTML=big(`Matando ${nf(k)}`,P((1-(1-p)**k)*100)+' de chance',p?`Em média cai 1 a cada <b>${nf(1/p)}</b>. Para ter 50% de chance, mate <b>${nf(q(.5))}</b>. Para 90%, <b>${nf(q(.9))}</b>. Para 99%, <b>${nf(q(.99))}</b>.`:'Digite a chance que aparece na página do item.')}
-function rf(){const v=num(S.f.rv);$('rr').innerHTML=`<h3>De ${nf(v,2)} até ${nf(v*1.25,2)}</h3>`+[0,1,2,3,4,5].map(i=>`<div class="el"><span>Refino ${i}</span><div class="tr"><i style="width:${(1+.05*i)/1.25*100}%;background:#ffb08a"></i></div><b>${nf(v*(1+.05*i),2)}</b></div>`).join('')}
+function rf(){const v=num(S.f.rv);$('rr').innerHTML=`<h3>De ${nf(v,2)} até ${nf(v*1.25,2)}</h3>`+[0,1,2,3,4,5].map(i=>`<div class="el"><span>Refino ${i}</span><div class="tr"><i style="width:${(1+.05*i)/1.25*100}%;background:#ffb08a"></i></div><b>${nf(v*(1+.05*i),2)}</b></div>`).join('')+'<h3>Quantos itens iguais juntar</h3>'+[1,2,3,4,5].map(i=>`<div class="el"><span>Refino ${i}</span><div class="tr"><i style="width:${2**i/32*100}%;background:#8fd19e"></i></div><b>${2**i}</b></div>`).join('')}
 const D={personagem(){slots();pj()},defesa:df,municao:mu,nivel:nv,equipe:eq,drop:dp,refino:rf};
 const draw=()=>{D[view]();save()};
 function show(){const h=location.hash.slice(1);view=D[h]?h:'personagem';for(const k in D)$('v-'+k).hidden=k!=view;document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));draw()}
