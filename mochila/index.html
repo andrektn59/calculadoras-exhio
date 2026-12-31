@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Vender ou guardar? Exhio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Escolha o monstro ou o item do Exhio e veja se é para vender, guardar ou trocar, e quem paga mais.">
+<meta property="og:title" content="Vender ou guardar? O que fazer com o loot do Exhio">
+<meta property="og:description" content="Escolha o monstro ou o item. Ponha na mochila e veja quanto dá e onde vender.">
+<style>
+:root{--r1:#6d0d00;--r2:#b3230a;--bg:#170d0b;--pa:#f7e1d4;--pb:#ecd5c8;--cd:#fff6ef;--ink:#2a1a14;--mut:#5d463b;--ln:#c9a792;--lk:#8a1c06}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -10%,#5a1a0a,var(--bg) 60%);color:var(--ink);font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px 16px 90px}
+main{max-width:760px;margin:0 auto;background:var(--pa);border-radius:14px;box-shadow:0 6px 30px rgba(0,0,0,.5)}
+header{background:linear-gradient(90deg,var(--r1),var(--r2));color:#fff;padding:15px 18px;text-align:center;border-radius:14px 14px 0 0}
+h1{margin:0;font-size:clamp(22px,5.6vw,30px);line-height:1.15}header p{margin:5px 0 0;font-size:15px}
+section{padding:14px 16px}section+section{border-top:1px solid var(--ln)}
+h2{margin:0;font-size:21px;line-height:1.2}h3{margin:16px 0 6px;font-size:16.5px;line-height:1.25}
+a{color:var(--lk)}button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--r2);outline-offset:2px}
+.bus{position:relative}#q{width:100%;min-height:52px;padding:0 14px;border:2px solid var(--r2);border-radius:11px;background:#fff;font-size:18px}
+#sg{position:absolute;z-index:5;left:0;right:0;top:56px;max-height:62vh;overflow:auto;background:#fff;border:2px solid var(--r2);border-radius:11px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+#sg button{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:5px 12px;border:0;border-bottom:1px solid #eadbd1;background:none;text-align:left}
+#sg button:hover,#sg button.on{background:var(--pb)}#sg small{display:block;color:var(--mut);font-size:13.5px}
+.ch{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.ch button{display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:3px 12px 3px 7px;border:1px solid var(--ln);border-radius:22px;background:var(--cd);font-size:15px}.ch button:hover{border-color:var(--r2)}
+.ic{flex:none;display:inline-block;width:32px;height:32px;background-repeat:no-repeat;image-rendering:pixelated}.ic.v{display:grid;place-items:center;font-size:21px}
+img.ic{object-fit:contain}.big .ic{zoom:1.6}
+.tt{display:flex;align-items:center;gap:12px}.tt small{display:block;color:var(--mut);font-size:14.5px;font-weight:400}
+.ve{margin:12px 0 0;padding:10px 13px;border-radius:10px;background:var(--cd);border-left:6px solid var(--ln)}.ve b.k{display:block;font-size:18px}
+.ve ul{margin:5px 0 0;padding-left:19px}.ve li{margin:3px 0}.ve small{color:var(--mut)}
+.T{border-color:#2e7d32!important}.A{border-color:#7b3fa0!important}.U{border-color:#1f5fa8!important}.V{border-color:#c58a00!important}.C{border-color:#4a7a7a!important}.N{border-color:#8b7a70!important}
+.ls{display:grid;gap:6px}
+.rw{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:10px;padding:7px 8px 7px 9px;background:var(--cd);border-radius:9px;border-left:5px solid var(--ln)}
+.rw b{font-weight:700;line-height:1.2}.rw small{display:block;color:var(--mut);font-size:14px;line-height:1.3}
+.bt{min-width:46px;min-height:46px;border:2px solid var(--r2);border-radius:10px;background:transparent;color:var(--lk);font-weight:700;padding:0 12px}.bt.go{background:var(--r2);color:#fff}.bt:hover{filter:brightness(1.1)}
+.lk{border:0;background:none;padding:0;color:var(--lk);font-weight:700;text-align:left;text-decoration:underline;text-underline-offset:2px}
+.qt{display:flex;align-items:center;gap:4px}.qt input{width:62px;height:42px;text-align:center;border:1px solid var(--ln);border-radius:8px;background:#fff;-moz-appearance:textfield}.qt input::-webkit-inner-spin-button{appearance:none}.qt button{width:42px;height:42px;border:1px solid var(--ln);border-radius:8px;background:#fff;font-size:20px;line-height:1}
+.bg{grid-template-columns:32px 1fr;}.bg .ac{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.sg{display:inline-flex;border:2px solid var(--r2);border-radius:10px;overflow:hidden}.sg button{min-height:42px;padding:0 13px;border:0;background:transparent;font-weight:700;color:var(--lk)}.sg button[aria-pressed=true]{background:var(--r2);color:#fff}
+.tot{margin-top:12px;padding:12px 14px;border-radius:11px;background:var(--cd);border:2px solid var(--r2)}.tot .n{font-size:27px;font-weight:800;line-height:1.1}
+.ci{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #e3cdbf}.ci:first-of-type{border:0}.ci b{white-space:nowrap}
+#bar{position:fixed;z-index:9;left:0;right:0;bottom:0;padding:9px 12px;background:linear-gradient(90deg,var(--r1),var(--r2));color:#fff;box-shadow:0 -4px 16px rgba(0,0,0,.45)}#bar div{max-width:736px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}#bar button{min-height:46px;border:0;border-radius:10px;padding:0 18px;background:#fff;color:var(--lk);font-weight:800}
+footer{padding:0 16px 16px;font-size:14px;color:var(--mut)}
+.mu{color:var(--mut)}[hidden]{display:none!important}
+@media(max-width:460px){body{padding:8px 8px 84px}section{padding:12px}.bt{padding:0 10px}}
+</style></head><body>
+<main><header><h1>Vender ou guardar?</h1><p>Escolha o monstro que você caça ou o item que caiu</p></header>
+<section><div class="bus"><label for="q" hidden>Item ou monstro</label><input id="q" type="search" autocomplete="off" placeholder="Item ou monstro. Ex.: ametista" disabled><div id="sg" hidden></div></div>
+<div class="ch" id="ch"><span class="mu">Carregando os itens…</span></div></section>
+<section id="r" hidden aria-live="polite"></section>
+<section id="m" hidden></section>
+<footer>Preços e chances do Compêndio do Exhio, de dezembro de 2026. São os preços dos NPCs: outro jogador pode pagar mais no Mercado Negro. <a href="https://servidorexhio.fandom.com/pt-br/wiki/Vender_ou_guardar">Página na wiki</a></footer></main>
+<div id="bar" hidden><div><span id="bt"></span><button id="bv">🎒 Ver mochila</button></div></div>
+<script>
+const WK='https://servidorexhio.fandom.com/pt-br/',ST='https://static.wikia.nocookie.net/servidorexhio/images/',$=i=>document.getElementById(i);
+const AT={i1:'4/4a/Wiki_2026_Exhio_Itens_01.png',i2:'3/37/Wiki_2026_Exhio_Itens_02.png',m1:'d/db/Wiki_2026_Exhio_Retratos_01.png',m2:'e/ec/Wiki_2026_Exhio_Retratos_02.png'};
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),nf=n=>Math.round(n).toLocaleString('pt-BR'),pc=n=>String(n).replace('.',',')+'%',nz=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),wl=(t,d)=>t?`<a href="${WK}wiki/${encodeURIComponent(t.replace(/ /g,'_'))}" target="_blank" rel="noopener">${E(d)}</a>`:E(d);
+const url=p=>ST+p+'/revision/latest?path-prefix=pt-br';
+function ic(c,e){if(!c||c=='F')return `<span class="ic v">${e||'📦'}</span>`;if(c[0]=='F')return `<img class="ic" alt="" loading="lazy" src="${url(c.slice(1))}">`;const [a,x,y]=c.split(','),w=a[0]=='i'?1024:512;return `<span class="ic" style="background-image:url('${url(AT[a])}');background-size:${w}px ${w}px;background-position:-${x*32}px -${y*32}px"></span>`}
+let D,I,M,S=[],cur=null,B={};
+const V={T:['🤝','Guarde para trocar'],A:['🧪','Guarde para a alquimia'],U:['👕','Veja se serve em você'],V:['💰','Pode vender'],C:['🎒','Use na caça'],N:['🚫','Nenhum NPC compra']};
+const lojas=o=>o.v?o.v.split(' ').map(x=>({n:D.npc[x.slice(0,2)],p:+x.slice(2)})).filter(x=>x.n).sort((a,b)=>b.p-a.p):[];
+function kind(i){const o=I[i][2],c=D.cats[o.c];if(o.t)return'T';if(o.a)return'A';if(o.r)return'U';if(o.v)return'V';return /Consum|Muni|Mochila/.test(c||'')?'C':'N'}
+const it=i=>typeof i=='number'?I[i]:['',i,{}];
+function preco(o){const l=lojas(o);return l[0]?`💰 ${nf(l[0].p)} · ${E(l[0].n[1])} (${E(l[0].n[2])})`:'Nenhum NPC compra'}
+function linhas(i){const [t,d,o]=I[i],h=[];
+if(o.t){h.push(['T',`<ul>${o.t.map(k=>{const x=D.tr[k];return `<li>${wl(x[0],x[1])}${x[2]?' <small>('+E(x[2])+')</small>':''}: leve ${E(x[3])}. Você ganha <b>${E(x[4])}</b>.</li>`}).join('')}</ul>`])}
+if(o.a){const m=[...o.a].sort((a,b)=>b[1]-a[1]);h.push(['A',`Entra em ${m.length} receita${m.length>1?'s. A que mais pede usa <b>'+nf(m[0][1])+'</b>':'. Ela usa <b>'+nf(m[0][1])+'</b>'}.<ul>${m.map(([r,q])=>{const x=it(r),p=lojas(x[2])[0];return `<li>${wl(x[0],x[1])}${x[2].l>1?' <small>nível '+x[2].l+'</small>':''}: usa ${nf(q)}</li>`}).join('')}</ul>`])}
+if(o.r)h.push(['U',`Boa para ${o.r.split(';').map(x=>x.split(':')).map(([c,n])=>wl('O que vestir/'+c,c)+' <small>nível '+n+'+</small>').join(', ')}.`]);
+const l=lojas(o);if(l.length)h.push(['V',(o.t||o.a?'Sobrou? ':'')+`Quem paga mais: ${wl(l[0].n[0],l[0].n[1])} (${E(l[0].n[2])}), <b>${nf(l[0].p)}</b> de ouro.${l[1]?'<br><small>Outros: '+l.slice(1,6).map(x=>E(x.n[1])+' ('+E(x.n[2])+') '+nf(x.p)).join(' · ')+'</small>':''}`]);
+else if(!o.t&&!o.a)h.push([kind(i)=='C'?'C':'N',kind(i)=='C'?'Nenhum NPC compra. Use enquanto caça ou ofereça a outro jogador.':'Não achamos uso para ele. Se for um item bom, anuncie no '+wl('Guias/Mercado Negro','Mercado Negro')+'.']);
+return h}
+function showI(i,push){cur=['i',i];const [t,d,o]=I[i],k=kind(i);const r=$('r');r.hidden=false;
+r.innerHTML=`<div class="tt big">${ic(o.i)}<div><h2>${wl(t,d)}</h2><small>${[D.cats[o.c],o.l>1&&'nível '+o.l,o.w&&'peso '+String(o.w).replace('.',',')].filter(Boolean).map(E).join(' · ')}</small></div></div>`+linhas(i).map(([c,h])=>`<div class="ve ${c}"><b class="k">${V[c][0]} ${c=='V'&&(o.t||o.a)?'Vender o que sobrar':c=='V'&&o.r?'Ou venda':V[c][1]}</b>${h}</div>`).join('')+(o.o?`<div class="ve"><b class="k">📍 Onde conseguir</b>${E(o.o)}</div>`:'')+(k!='N'?`<p style="margin:12px 0 0"><button class="bt go" data-add="${i}">＋ Pôr na mochila</button></p>`:'');
+fim(push,'i',t||d)}
+function showM(i,push){cur=['m',i];const [t,d,g,l,dr]=M[i];const r=$('r');r.hidden=false;const G={};dr.forEach(x=>{(G[kind(x[0])]??=[]).push(x)});
+const val=x=>{const p=lojas(I[x[0]][2])[0];return p?p.p:0};
+r.innerHTML=`<div class="tt big">${ic(g,'👹')}<div><h2>${wl(t,d)}</h2><small>nível ${l} · ${dr.length} itens no loot</small></div></div>`+['T','A','U','V','C','N'].filter(k=>G[k]).map(k=>`<h3>${V[k][0]} ${V[k][1]} <span class="mu">(${G[k].length})</span></h3><div class="ls">${G[k].sort((a,b)=>val(b)*b[1]-val(a)*a[1]||b[1]-a[1]).map(x=>{const n=I[x[0]],o=n[2];let s='';if(k=='T'){const q=D.tr[o.t[0]];s=`${E(q[1])} dá ${E(q[4])}`}else if(k=='A'){const m=Math.max(...o.a.map(z=>z[1]));s=o.a.length>1?`${o.a.length} receitas, até ${nf(m)}`:`${E(it(o.a[0][0])[1])}, usa ${nf(m)}`}else if(k=='U')s=o.r.split(';').slice(0,3).map(z=>z.split(':')[0]).join(', ');
+return `<div class="rw ${k}">${ic(o.i)}<div><button class="lk" data-i="${x[0]}">${E(n[1])}</button><small>${pc(x[1])}${x[2]?', até '+x[2]:''}${s?' · '+s:''}</small><small>${preco(o)}</small></div>${k=='N'?'':`<button class="bt" data-add="${x[0]}" aria-label="Pôr ${E(n[1])} na mochila">＋</button>`}</div>`}).join('')}</div>`).join('');
+fim(push,'m',t)}
+function fim(push,k,t){$('sg').hidden=true;if(push!==false){history.replaceState(null,'','#'+k+'='+encodeURIComponent(t));$('r').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
+const save=()=>{try{localStorage.setItem('exhio-mochila',JSON.stringify(Object.entries(B).map(([i,b])=>[I[i][0]||I[i][1],b.q,b.s])))}catch(e){}};
+function add(i){const k=kind(i);if(B[i])B[i].q++;else B[i]={q:1,s:!!I[i][2].v&&k!='T'&&k!='A'};save();bag()}
+function bag(){const L=Object.keys(B).map(Number),m=$('m');$('bar').hidden=!L.length;m.hidden=!L.length;if(!L.length)return;
+const vd=L.filter(i=>B[i].s&&I[i][2].v),C={},N={};let tot=0;
+for(const i of vd){const l=lojas(I[i][2]),q=B[i].q;tot+=l[0].p*q;(N[l[0].n[0]]??={n:l[0].n,t:0,i:[]});N[l[0].n[0]].t+=l[0].p*q;N[l[0].n[0]].i.push(`${nf(q)}× ${I[i][1]}`);const s={};for(const x of l)if(!s[x.n[2]]){s[x.n[2]]=1;(C[x.n[2]]??={t:0,n:0,w:new Set});C[x.n[2]].t+=x.p*q;C[x.n[2]].n++;C[x.n[2]].w.add(x.n[1])}}
+const n=L.reduce((a,i)=>a+B[i].q,0),pe=L.reduce((a,i)=>a+(I[i][2].w||0)*B[i].q,0);$('bt').innerHTML=`<b>${nf(tot)}</b> de ouro<br><small>${nf(n)} ${n>1?'itens':'item'}</small>`;
+const cs=Object.entries(C).sort((a,b)=>b[1].t-a[1].t).slice(0,3),ns=Object.values(N).sort((a,b)=>b.t-a.t);
+const lg=vd.filter(i=>I[i][2].w>=1).map(i=>[i,lojas(I[i][2])[0].p/I[i][2].w]).sort((a,b)=>a[1]-b[1]).slice(0,3);
+m.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>🎒 Minha mochila</h2><button class="bt" id="lp">Esvaziar</button></div><div class="ls" style="margin-top:10px">${L.map(i=>{const o=I[i][2],k=kind(i);return `<div class="rw bg ${k}">${ic(o.i)}<div><button class="lk" data-i="${i}">${E(I[i][1])}</button><small>${preco(o)}</small></div><div class="ac"><span class="qt"><button data-q="${i},-1" aria-label="Tirar um">−</button><input type="number" inputmode="numeric" min="0" value="${B[i].q}" data-n="${i}" aria-label="Quantidade de ${E(I[i][1])}"><button data-q="${i},1" aria-label="Pôr mais um">+</button></span>${o.v?`<span class="sg"><button data-s="${i},1" aria-pressed="${!!B[i].s}">Vender</button><button data-s="${i},0" aria-pressed="${!B[i].s}">Guardar</button></span>`:'<small>Guardar</small>'}</div></div>`}).join('')}</div>
+${vd.length?`<div class="tot"><div class="mu">Vendendo cada um para quem paga mais</div><div class="n">${nf(tot)} de ouro</div>${pe?`<small class="mu">Peso de tudo: ${nf(pe)}</small>`:''}</div>
+<h3>🏙️ Quer ir numa cidade só?</h3><div class="tot" style="border-color:var(--ln);margin:0">${cs.map(([c,x])=>`<div class="ci"><span>${E(c)}<br><small class="mu">${E([...x.w].join(', '))}${x.n<vd.length?` · compra ${x.n} de ${vd.length} itens`:''}</small></span><b>${nf(x.t)}</b></div>`).join('')}</div>
+<h3>💰 Para ganhar o máximo</h3><div class="tot" style="border-color:var(--ln);margin:0">${ns.map(x=>`<div class="ci"><span>${wl(x.n[0],x.n[1])} (${E(x.n[2])})<br><small class="mu">${E(x.i.join(', '))}</small></span><b>${nf(x.t)}</b></div>`).join('')}</div>
+${vd.length>3&&lg.length>1?`<h3>⚖️ Ficou pesado? Largue primeiro</h3><div class="tot" style="border-color:var(--ln);margin:0">${lg.map(([i,p])=>`<div class="ci"><span>${E(I[i][1])}</span><b>${nf(p)} por peso</b></div>`).join('')}</div>`:''}`:'<p class="mu">Nada marcado para vender. Toque em <b>Vender</b> no que quiser vender.</p>'}`}
+function sug(){const v=nz($('q').value.trim()),g=$('sg');if(v.length<2){g.hidden=true;return}const w=v.split(/\s+/);const R=S.filter(s=>w.every(x=>s.k.includes(x))).map(s=>[s,s.k===v?0:s.k.startsWith(v)?1:s.k.includes(' '+v)?2:3]).sort((a,b)=>a[1]-b[1]||a[0].k.length-b[0].k.length).slice(0,14);
+g.innerHTML=R.length?R.map(([s],j)=>`<button data-${s.t}="${s.i}"${j?'':' class="on"'}>${ic(s.g,s.t=='m'?'👹':'📦')}<span>${E(s.d)}<small>${s.t=='m'?'👹 Monstro nível '+M[s.i][3]+': ver o loot':V[kind(s.i)].join(' ')}</small></span></button>`).join(''):'<p style="margin:0;padding:12px 14px">Não achei. Tente só uma parte do nome.</p>';g.hidden=false}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(!e.target.closest('.bus'))$('sg').hidden=true;return}const d=b.dataset;
+if(d.add!=null){add(+d.add);b.textContent='✓';setTimeout(()=>{b.textContent=b.classList.contains('go')?'＋ Pôr mais um':'＋'},700)}
+else if(d.i!=null){showI(+d.i);$('q').value=''}else if(d.m!=null){showM(+d.m);$('q').value=''}
+else if(d.q){const [i,n]=d.q.split(',').map(Number);B[i].q+=n;if(B[i].q<1)delete B[i];save();bag()}
+else if(d.s){const [i,n]=d.s.split(',').map(Number);B[i].s=!!n;save();bag()}
+else if(b.id=='lp'){B={};save();bag()}else if(b.id=='bv')$('m').scrollIntoView({block:'start'})});
+document.addEventListener('change',e=>{const i=e.target.dataset?.n;if(i!=null){const n=Math.min(99999,Math.floor(+e.target.value||0));if(n<1)delete B[i];else B[i].q=n;save();bag()}});
+$('q').addEventListener('input',sug);$('q').addEventListener('focus',sug);$('q').addEventListener('keydown',e=>{if(e.key=='Enter'){$('sg').querySelector('button')?.click();e.target.blur()}if(e.key=='Escape')$('sg').hidden=true});
+function hash(){const m=location.hash.match(/^#([im])=(.+)$/);if(!m)return;let t;try{t=decodeURIComponent(m[2]).replace(/_/g,' ')}catch(e){return}const A=m[1]=='i'?I:M,i=A.findIndex(x=>x[0]==t||x[1]==t);if(i>=0)(m[1]=='i'?showI:showM)(i,false)}
+addEventListener('hashchange',hash);
+(async()=>{try{const u=WK+'api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&formatversion=2&origin=*&maxage=1800&smaxage=1800&titles='+encodeURIComponent('Módulo:Vender ou guardar/dados');const j=await(await fetch(u)).json(),s=j.query.pages[0].revisions[0].slots.main.content;D=JSON.parse(s.slice(s.indexOf('[==[')+4,s.lastIndexOf(']==]')))}catch(e){$('ch').innerHTML='<span>Não consegui carregar agora. Atualize a página ou veja a <a href="'+WK+'wiki/Vender_ou_guardar">lista na wiki</a>.</span>';return}
+I=D.it;M=D.mo;I.forEach((x,i)=>S.push({t:'i',i,d:x[1],k:nz(x[1]),g:x[2].i}));M.forEach((x,i)=>S.push({t:'m',i,d:x[1],k:nz(x[1]),g:x[2]}));
+try{for(const [n,q,s] of JSON.parse(localStorage.getItem('exhio-mochila')||'[]')){const i=I.findIndex(x=>(x[0]||x[1])==n);if(i>=0&&q>0)B[i]={q,s}}}catch(e){B={}}
+const T=['Dragao Vermelho','Dragao de Ametista','Ametista Sanguinaria','Dragao de Rubi','Arcanjo','Dragao','Terror'].map(n=>M.findIndex(x=>x[0]==n)).filter(i=>i>=0);
+$('ch').innerHTML='<span class="mu" style="width:100%">Comece por um destes:</span>'+T.map(i=>`<button data-m="${i}">${ic(M[i][2],'👹')}${E(M[i][1])}</button>`).join('');$('q').disabled=false;bag();hash()})();
+</script></body></html>
