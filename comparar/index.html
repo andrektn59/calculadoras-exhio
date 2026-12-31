@@ -28,7 +28,7 @@ select{width:100%;min-height:48px;margin-top:9px;padding:0 8px;border:2px solid 
 .nv{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 6px}.nv input[type=range]{flex:1 1 170px;height:44px;accent-color:var(--r2)}.nv output{font-weight:800;font-size:19px}
 .mu{color:var(--mut);font-size:14.5px;margin:8px 0 0}
 .tb{width:100%;border-collapse:collapse}.tb td{padding:7px 4px;border-top:1px solid #e3cdbf;text-align:center;font-weight:700}.tb tr:first-child td{border:0}.tb td:nth-child(2){font-weight:400;white-space:nowrap}.p{color:#1f6b25}.n{color:#a8200f}.z{color:#8b7568;font-weight:400}
-.dd{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dd>div{padding:10px 12px;border-radius:10px;background:var(--cd);border-top:5px solid var(--a);font-size:15.5px}.dd>div+div{border-color:var(--b)}.dd b{display:block}.dd p{margin:3px 0 8px}.dd a{display:inline-flex;align-items:center;min-height:40px;margin-right:12px;font-weight:700}
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dd>div{padding:10px 12px;border-radius:10px;background:var(--cd);border-top:5px solid var(--a);font-size:15.5px}.dd>div+div{border-color:var(--b)}.dd b{display:block}.dd p{margin:3px 0 8px}.dd>div>a{display:inline-flex;align-items:center;min-height:40px;margin-right:12px;font-weight:700}
 .bt{min-height:48px;border:0;border-radius:10px;background:var(--r2);color:#fff;font-weight:700;padding:0 18px}
 footer{padding:0 16px 16px;font-size:14px;color:var(--mut)}
 @media(max-width:460px){body{padding:8px}section{padding:12px}.du{gap:6px}.pl{padding:7px}#sw{width:42px;height:42px}select{font-size:16px;padding:0 3px}}
@@ -65,7 +65,7 @@ if(A[2]!=B[2])L.push(['',`${A[0]} é da raça ${A[2]} e ${B[0]} é da raça ${B[
 $('re').innerHTML=L.map(([c,t])=>`<li class="${c}">${t}</li>`).join('');
 $('no').innerHTML=NT.map((t,k)=>row(t,A[8][k],B[8][k],5)).join('');niv();
 $('rs').innerHTML=EL.map(([e,n])=>{const f=v=>`<td class="${v>0?'p':v<0?'n':'z'}">${v>0?'+':''}${v}%</td>`;return `<tr>${f(rs(A,n))}<td>${e} ${n}</td>${f(rs(B,n))}</tr>`}).join('')+(A[7]||B[7]?`<tr><td style="font-size:14px">${A[7]||'—'}</td><td>✨ Outros</td><td style="font-size:14px">${B[7]||'—'}</td></tr>`:'');
-$('dd').innerHTML=[A,B].map(c=>`<div><b>${c[10]}</b><p>Melhor em: ${c[11]}</p><b>👥 Combina com</b><p>${c[12].join(', ')}</p>${lk(c[1],'Guia')}${lk('O que vestir/'+c[0],'O que vestir')}${lk('Classes e Magias/Magias por profissão/'+c[0],c[9]+' magias')}</div>`).join('');
+$('dd').innerHTML=[A,B].map(c=>`<div><b>${c[10]}</b><p>Melhor em: ${c[11]}</p><b>👥 Combina com</b><p>${c[12].map(n=>lk(D.find(x=>x[0]==n)[1],n)).join(', ')}</p>${lk(c[1],'Guia')}${lk('O que vestir/'+c[0],'O que vestir')}${lk('Classes e Magias/Magias por profissão/'+c[0],c[9]+' magias')}</div>`).join('');
 if(h!==false)history.replaceState(null,'','#'+sl(A[0])+'-x-'+sl(B[0]));document.title=`${A[0]} ou ${B[0]}? Classes do Exhio`}
 function niv(){const n=+$('nv').value,A=D[+$('a').value][5],B=D[+$('b').value][5],k=n-8;$('nn').textContent=n;const f=v=>'+'+nf(v);
 $('gn').innerHTML=row('❤️ Vida',A[0]*k,B[0]*k,20*k,f)+row('🔷 Mana',A[1]*k,B[1]*k,40*k,f)+row('🎒 Capacidade',A[2]*k,B[2]*k,35*k,f)+row('💗 Vida que volta',A[3],B[3],12)+row('💧 Mana que volta',A[4],B[4],15)}
