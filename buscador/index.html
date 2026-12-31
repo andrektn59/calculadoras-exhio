@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Buscador do Exhio: itens e monstros</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Ache o item pelo bônus e o monstro pela fraqueza, no seu nível.">
+<meta property="og:title" content="Buscador do Exhio: itens e monstros">
+<meta property="og:description" content="Diga o bônus que você quer, o tipo de item e o seu nível. Ou ache o monstro pela fraqueza.">
+<style>
+:root{--r1:#6d0d00;--r2:#b3230a;--bg:#170d0b;--pa:#f7e1d4;--pb:#ecd5c8;--cd:#fff6ef;--ink:#2a1a14;--mut:#5d463b;--ln:#c9a792;--lk:#8a1c06;--ok:#256b2c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -10%,#5a1a0a,var(--bg) 60%);color:var(--ink);font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px}
+main{max-width:860px;margin:0 auto;background:var(--pa);border-radius:14px;box-shadow:0 6px 30px rgba(0,0,0,.5)}
+header{background:linear-gradient(90deg,var(--r1),var(--r2));color:#fff;padding:15px 18px;text-align:center;border-radius:14px 14px 0 0}
+h1{margin:0;font-size:clamp(22px,5.6vw,30px);line-height:1.15}header p{margin:5px 0 0;font-size:15.5px}
+section{padding:14px 16px}section+section{border-top:1px solid var(--ln)}
+h2{margin:0 0 8px;font-size:18.5px;line-height:1.25}
+a{color:var(--lk)}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--r2);outline-offset:2px}
+.tb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tb button{min-height:50px;border:2px solid var(--ln);border-radius:11px;background:var(--cd);font-weight:800;font-size:18px}
+[aria-pressed=true]{background:var(--r2)!important;border-color:var(--r2)!important;color:#fff!important}
+.ch{display:flex;flex-wrap:wrap;gap:7px}.ch button{min-height:42px;padding:4px 12px;border:1px solid var(--ln);border-radius:21px;background:var(--cd);font-size:15.5px}
+.ch button:hover{border-color:var(--r2)}
+label{display:block;font-weight:700;font-size:15.5px}
+select,input{width:100%;min-height:46px;margin-top:4px;padding:0 11px;border:2px solid var(--ln);border-radius:10px;background:#fff;font-weight:400;font-size:16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.mt{margin-top:10px}
+.se{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}.se button{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:3px 13px;border:0;border-radius:21px;background:var(--r2);color:#fff;font-weight:700;font-size:15.5px}
+.nt{margin:8px 0 0;color:var(--mut);font-size:15px}
+.tp{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.tp b{font-size:18px}.tp div{display:flex;gap:7px;flex-wrap:wrap}
+.tp button,.tp a{display:inline-flex;align-items:center;min-height:42px;padding:3px 13px;border:2px solid var(--r2);border-radius:10px;background:transparent;color:var(--lk);font-weight:700;font-size:15px;text-decoration:none}
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.c{display:grid;grid-template-columns:40px 1fr;gap:4px 10px;height:100%;padding:9px 11px;border:2px solid var(--ln);border-radius:12px;background:var(--cd);color:inherit;text-decoration:none;align-content:start}
+.c:hover{border-color:var(--r2)}.c .k{grid-row:span 2;align-self:start}
+.c b{color:var(--lk);line-height:1.2;overflow-wrap:anywhere}.c small{display:block;color:var(--mut);font-size:14px;line-height:1.3}
+.v{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px}.v span{padding:2px 8px;border-radius:7px;background:#e3efdc;color:#1d4a22;font-size:14.5px;font-weight:700}.v span.x{background:#f1e2d7;color:var(--ink);font-weight:400}.v span.n{background:#f6d9d3;color:#7a1708}
+.ic{display:inline-block;width:32px;height:32px;background-repeat:no-repeat;image-rendering:pixelated;zoom:1.2}img.ic{object-fit:contain}.ic.e{display:grid;place-items:center}
+.mo{display:block;width:100%;min-height:48px;margin-top:10px;border:0;border-radius:11px;background:var(--r2);color:#fff;font-weight:800}
+footer{padding:13px 16px 16px;border-top:1px solid var(--ln);font-size:14.5px;color:var(--mut)}
+[hidden]{display:none!important}
+@media(max-width:560px){body{padding:8px}section{padding:12px}ol{grid-template-columns:1fr}.g3{grid-template-columns:1fr 1fr}.g3 label:last-child{grid-column:1/-1}}
+</style></head><body><main>
+<header><h1>🔎 Buscador do Exhio</h1><p>Ache o item pelo bônus, ou o monstro pela fraqueza</p></header>
+<section><div class="tb"><button data-t="i">⚔️ Itens</button><button data-t="m">👹 Monstros</button></div></section>
+<div id="fi">
+<section><h2>1. Que bônus você quer?</h2><div class="se" id="se"></div><div class="ch" id="pop"></div>
+<label class="mt">Outro bônus<select id="ob"></select></label><p class="nt">Pode juntar até 3. Aparecem os itens que têm todos.</p></section>
+<section><h2>2. O tipo e o seu nível</h2><div class="g3"><label>Tipo de item<select id="ct"></select></label><label>Seu nível<input id="nv" type="number" inputmode="numeric" min="1" max="999" placeholder="Qualquer"></label><label>Nome do item<input id="qi" type="search" placeholder="Opcional" autocomplete="off"></label></div></section></div>
+<div id="fm" hidden>
+<section><h2>1. Você bate com qual elemento?</h2><div class="ch" id="el"></div><p class="nt">Aparecem os monstros fracos contra ele.</p></section>
+<section><h2>2. Nível e tipo</h2><div class="g2"><label>Do nível<input id="n1" type="number" inputmode="numeric" min="1" max="999" placeholder="1"></label><label>Até o nível<input id="n2" type="number" inputmode="numeric" min="1" max="999" placeholder="Qualquer"></label><label>Tipo<select id="hi"><option value="">Todos</option><option value="0" selected>Só comuns</option><option value="1">Subchefes</option><option value="2">Chefes</option></select></label><label>Família<select id="fa"></select></label><label>Região<select id="rg"></select></label><label>Nome do monstro<input id="qm" type="search" placeholder="Opcional" autocomplete="off"></label></div>
+<label class="mt">Ordem<select id="om"><option value="x">Mais XP</option><option value="g">Mais ouro</option><option value="n">Nível, do menor para o maior</option><option value="f">Mais fraco no elemento</option></select></label></section></div>
+<section aria-live="polite"><div class="tp"><b id="n">Abrindo…</b><div><button id="cp">🔗 Copiar o link</button><button id="lp">Limpar</button></div></div><ol id="r"></ol><button class="mo" id="mo" hidden>Mostrar mais</button></section>
+<footer>Dados do Compêndio do Exhio. Clique no nome para abrir a página na wiki. Veja também <a href="https://servidorexhio.fandom.com/pt-br/wiki/Itens/Filtros">itens por bônus</a>, <a href="https://servidorexhio.fandom.com/pt-br/wiki/O_que_vestir">o que vestir</a> e <a href="https://servidorexhio.fandom.com/pt-br/wiki/Mundo/Onde_ca%C3%A7ar">onde caçar</a>.</footer></main>
+<script>
+const WK='https://servidorexhio.fandom.com/pt-br/',ST='https://static.wikia.nocookie.net/servidorexhio/images/',$=i=>document.getElementById(i);
+const AT={i1:'4/4a/Wiki_2026_Exhio_Itens_01.png',i2:'3/37/Wiki_2026_Exhio_Itens_02.png',m1:'d/db/Wiki_2026_Exhio_Retratos_01.png',m2:'e/ec/Wiki_2026_Exhio_Retratos_02.png',b1:'1/12/Wiki_2026_Exhio_Besti%C3%A1rio_01.png'};
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),nf=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:2}),nz=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const url=p=>ST+p+'/revision/latest?path-prefix=pt-br',hr=t=>WK+'wiki/'+encodeURIComponent(t.replace(/ /g,'_'));
+function ic(c,e){if(!c)return `<span class="ic e k">${e}</span>`;if(c[0]=='F')return `<img class="ic k" alt="" loading="lazy" src="${url(c.slice(1))}">`;const[a,x,y]=c.split(','),w=a[0]=='i'?1024:512;return `<span class="ic k" style="background-image:url('${url(AT[a])}');background-size:${w}px ${w}px;background-position:-${x*32}px -${y*32}px"></span>`}
+const POP=[['bonusxp','⭐ XP'],['bonus-de-espolios','🎁 Loot'],['bonus-de-grana','💰 Ouro'],['vidamaxima','❤️ Vida'],['vida-maxima-percentual','❤️ Vida %'],['mana-maxima-fixa','🔷 Mana'],['mana-maxima-percentual','🔷 Mana %'],['nivel-magico','🔮 Nível mágico'],['chance-de-critico','🎯 Crítico'],['ataque-poderoso','⚔️ Ataque poderoso'],['sugar-vida','🩸 Sugar vida'],['sugar-mana','🌀 Sugar mana'],['resistencia-todos','🧿 Resistência a tudo'],['velocidade','👟 Velocidade'],['capacidade','🎒 Capacidade']];
+const EL=['👊 Físico','🔥 Fogo','❄️ Gelo','⚡ Energia','☠️ Veneno','🌑 Trevas','☀️ Luz'],HI=['','Subchefe','Chefe'];
+let D,T='i',S=[],e=-1,N=30,ID={};
+const val=(i,a)=>{for(let k=0;k<i[6].length;k+=2)if(i[6][k]==a)return i[6][k+1]};
+const fv=(a,v)=>{const x=D.at[a];return typeof v=='number'?(v>0&&!x[5]&&!/^(x| sqm| segundos)/.test(x[4])?'+':'')+nf(v)+(v==1&&x[4]==' segundos'?' segundo':x[4]):v};
+function itens(){const c=$('ct').value,n=+$('nv').value||1e4,q=nz($('qi').value.trim());if(!S.length&&!q&&c==='')return null;
+ let L=D.it.filter(i=>!(i[5]&1)&&i[2]<=n&&(c===''||i[3]==c)&&(!q||nz(i[1]||i[0]).includes(q))).map(i=>[i,S.map(a=>val(i,a))]).filter(x=>x[1].every((v,k)=>v!=null&&(typeof v!='number'||v>0||D.at[S[k]][5])));
+ if(S.length&&D.at[S[0]][3]){const s=D.at[S[0]][5]?1:-1;L.sort((a,b)=>s*(a[1][0]-b[1][0])||(a[1][1]!=null&&typeof a[1][1]=='number'?b[1][1]-a[1][1]:0)||a[0][2]-b[0][2])}else L.sort((a,b)=>b[0][2]-a[0][2]);return L}
+const lin=([i,V])=>{let v=S.map((a,k)=>`<span${V[k]<0?' class="n"':''}>${E(D.at[a][1].replace(/^\S+ (?=[A-Z])/u,m=>/[a-z]/i.test(m)?m:''))}: ${E(fv(a,V[k]))}</span>`).join('');
+ if(!S.length){let o=[];for(let k=0;k<i[6].length&&o.length<4;k+=2){const x=D.at[i[6][k]];if(x[3]&&x[2]!=8&&x[0]!='peso'&&i[6][k+1]>0)o.push(`<span class="x">${E(x[1])} ${E(fv(i[6][k],i[6][k+1]))}</span>`)}v=o.join('')}
+ return `<li><a class="c" href="${hr(i[0])}" target="_blank" rel="noopener">${ic(i[4],'📦')}<div><b>${E(i[1]||i[0])}</b><small>Nível ${i[2]} · ${E(D.cats[i[3]])}</small>${i[5]&2?'<small>❔ Ainda não se sabe onde pega</small>':''}</div><div class="v">${v}</div></a></li>`};
+function mons(){const a=+$('n1').value||0,b=+$('n2').value||1e4,h=$('hi').value,f=$('fa').value,g=$('rg').value,q=nz($('qm').value.trim()),o=$('om').value;
+ let L=D.mo.filter(m=>m[2]>=a&&m[2]<=b&&(h===''||m[6]==h)&&(f===''||m[7]==f)&&(g===''||m[9].includes(+g))&&(!q||nz(m[1]||m[0]).includes(q))&&(e<0||m[5][e]<0));
+ const k={x:m=>-m[3],g:m=>-m[4],n:m=>m[2],f:m=>e<0?-m[3]:m[5][e]}[o];return L.sort((x,y)=>k(x)-k(y)||y[3]-x[3])}
+const mon=m=>{const w=m[5].map((v,i)=>[v,i]).filter(x=>x[0]<0).sort((a,b)=>a[0]-b[0]);return `<li><a class="c" href="${hr(m[0])}" target="_blank" rel="noopener">${ic(m[8],'👹')}<div><b>${E(m[1]||m[0])}</b><small>Nível ${m[2]}${HI[m[6]]?' · 👑 '+HI[m[6]]:''}${m[3]?' · ⭐ '+nf(m[3])+' XP':''}${m[4]?' · 💰 '+nf(m[4]):''}</small>${m[10]?`<small>📍 ${E(m[10])}</small>`:''}</div><div class="v">${w.map(([v,i])=>`<span${i==e?'':' class="x"'}>${EL[i]} +${-v}%</span>`).join('')||'<span class="x">Sem fraqueza</span>'}</div></a></li>`};
+function dr(){document.querySelectorAll('.tb button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==T));$('fi').hidden=T!='i';$('fm').hidden=T!='m';
+ $('se').innerHTML=S.map(a=>`<button data-s="${a}" aria-label="Tirar ${E(D.at[a][1])}">${E(D.at[a][1])} ✕</button>`).join('');$('se').hidden=!S.length;
+ $('pop').innerHTML=POP.map(([i,n])=>`<button data-a="${ID[i]}" aria-pressed="${S.includes(ID[i])}">${n}</button>`).join('');$('el').innerHTML=EL.map((n,i)=>`<button data-e="${i}" aria-pressed="${i==e}">${n}</button>`).join('');
+ const L=T=='i'?itens():mons();$('n').textContent=!L?'Escolha um bônus, um tipo ou um nome':L.length?L.length+(T=='i'?(L.length>1?' itens':' item'):(L.length>1?' monstros':' monstro')):'Nada com tudo isso. Tire um filtro.';
+ $('r').innerHTML=(L||[]).slice(0,N).map(T=='i'?lin:mon).join('');$('mo').hidden=!L||L.length<=N;try{history.replaceState(0,'',lk())}catch(x){}}
+const F={i:['ct','nv','qi'],m:['n1','n2','hi','fa','rg','qm','om']};
+const lk=()=>{const p=new URLSearchParams();if(T=='i'&&S.length)p.set('b',S.map(a=>D.at[a][0]).join('.'));if(T=='m'&&e>=0)p.set('e',e);F[T].forEach(i=>{const v=$(i).value;if(i=='hi'?v!='0':i=='om'?v!='x':v!=='')p.set(i,i=='ct'?D.cats[v]:i=='rg'?D.regs[v]:i=='fa'?D.tps[v]:v)});const s=p.toString();return location.href.split('#')[0]+(T=='m'?'#monstros':'#itens')+(s?'&'+s:'')};
+function ha(){const h=location.hash.slice(1);T=/^monstros/.test(h)?'m':'i';const p=new URLSearchParams(h.replace(/^(monstros|itens)&?/,''));S=(p.get('b')||'').split('.').map(x=>ID[x]).filter(x=>x!=null).slice(0,3);e=p.has('e')?+p.get('e'):-1;
+ for(const i of [...F.i,...F.m]){let v=p.has(i)?p.get(i):i=='hi'?(p.size?'0':'0'):i=='om'?'x':'';if(i=='ct'&&v)v=D.cats.indexOf(v);if(i=='rg'&&v)v=D.regs.indexOf(v);if(i=='fa'&&v)v=D.tps.indexOf(v);$(i).value=v<0?'':v}}
+const to=t=>{const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1c0f12;color:#fff;padding:11px 16px;border-radius:10px;font-weight:700';document.body.append(d);setTimeout(()=>d.remove(),2000)};
+document.addEventListener('click',x=>{const b=x.target.closest('button');if(!b||!D)return;const d=b.dataset;if(b.id=='mo'){N+=40;return dr()}N=30;
+ if(d.t)T=d.t;else if(d.a){const a=+d.a,i=S.indexOf(a);if(i>=0)S.splice(i,1);else if(S.length<3)S.push(a);else return to('Já tem 3. Tire um primeiro.')}else if(d.s)S=S.filter(a=>a!=d.s);else if(d.e)e=e==d.e?-1:+d.e;
+ else if(b.id=='lp'){S=[];e=-1;F[T].forEach(i=>$(i).value=i=='hi'?'0':i=='om'?'x':'')}else if(b.id=='cp'){const t=lk();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>to('Link copiado!'),()=>prompt('Copie o link:',t));return}dr()});
+$('ob').onchange=()=>{const a=$('ob').value;$('ob').value='';if(a==='')return;if(S.includes(+a))return;if(S.length>2)return to('Já tem 3. Tire um primeiro.');S.push(+a);N=30;dr()};
+[...F.i,...F.m].forEach(i=>$(i).addEventListener($(i).tagName=='SELECT'?'change':'input',()=>{N=30;D&&dr()}));
+function ab(d){D=d;ID={};D.at.forEach((a,i)=>ID[a[0]]=i);$('ob').innerHTML='<option value="">Ver todos os bônus…</option>'+D.ga.map((g,k)=>`<optgroup label="${g[0]} ${g[1]}">${D.at.map((a,i)=>a[2]==k?`<option value="${i}">${E(a[1])}</option>`:'').join('')}</optgroup>`).join('');
+ $('ct').innerHTML='<option value="">Todos</option>'+D.cats.map((c,i)=>c=='Tutorial'?'':`<option value="${i}">${c}</option>`).join('');$('fa').innerHTML='<option value="">Todas</option>'+D.tps.map((c,i)=>`<option value="${i}">${c}</option>`).join('');$('rg').innerHTML='<option value="">Todas</option>'+D.regs.map((c,i)=>[c,i]).sort((a,b)=>a[0].localeCompare(b[0])).map(([c,i])=>`<option value="${i}">${c}</option>`).join('');ha();dr()}
+window.onhashchange=()=>{if(D){ha();dr()}};
+(async()=>{let g;try{g=localStorage.getItem('busc1')}catch(x){}if(g)try{ab(JSON.parse(g))}catch(x){g=null}
+ for(let k=0;k<3;k++)try{const u=WK+'api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&formatversion=2&origin=*&maxage=1800&smaxage=1800&titles='+encodeURIComponent('Módulo:Buscador/dados');const j=await(await fetch(u)).json(),s=j.query.pages[0].revisions[0].slots.main.content,t=s.slice(s.indexOf('[==[')+4,s.lastIndexOf(']==]'));if(t!=g){const d=JSON.parse(t);if(!g)ab(d);else{const h=location.hash;ab(d)}try{localStorage.setItem('busc1',t)}catch(x){}}return}catch(x){await new Promise(r=>setTimeout(r,1500))}
+ if(!g)$('n').textContent='Não consegui abrir agora. Espere um pouco e abra de novo.'})();
+</script></body></html>
