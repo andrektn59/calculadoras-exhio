@@ -85,7 +85,7 @@ function dr(){if(!D)return;const c=$('cl').value,n=Math.max(1,Math.min(700,+$('n
 $('cl').onchange=$('pr').onchange=()=>{MM=6;dr()};$('nv').oninput=()=>{MM=6;+$('nv').value&&dr()};
 document.addEventListener('click',x=>{const b=x.target.closest('button');if(!b)return;if(b.dataset.n){$('nv').value=Math.max(1,Math.min(700,(+$('nv').value||1)+ +b.dataset.n));MM=6;dr()}else if(b.id=='mm'){MM+=12;const y=scrollY;dr();scrollTo(0,y)}});
 (async()=>{let g;try{g=localStorage.getItem('perd1')}catch(x){}if(g)try{D=JSON.parse(g);dr()}catch(x){g=null}
- for(let z=0;z<3;z++)try{const u=WK+'api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&formatversion=2&origin=*&maxage=1800&smaxage=1800&titles='+encodeURIComponent('Módulo:Meu personagem/dados');const j=await(await fetch(u)).json(),s=j.query.pages[0].revisions[0].slots.main.content,c=s.slice(s.indexOf('[==[')+4,s.lastIndexOf(']==]'));if(c!=g){D=JSON.parse(c);dr();try{localStorage.setItem('perd1',c)}catch(x){}}return}catch(x){await new Promise(r=>setTimeout(r,1500))}
+ for(let z=0;z<3;z++)try{const u=WK+'api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&formatversion=2&origin=*&maxage=1800&smaxage=1800&requestid=3&titles='+encodeURIComponent('Módulo:Meu personagem/dados');const j=await(await fetch(u)).json(),s=j.query.pages[0].revisions[0].slots.main.content,c=s.slice(s.indexOf('[==[')+4,s.lastIndexOf(']==]'));if(c!=g){D=JSON.parse(c);dr();try{localStorage.setItem('perd1',c)}catch(x){}}return}catch(x){await new Promise(r=>setTimeout(r,1500))}
  if(!g)$('r').innerHTML='<section><p class="nt">Não consegui abrir agora. Espere um pouco e abra de novo.</p></section>'})();
 
 </script></body></html>
