@@ -119,7 +119,7 @@ function dr(){document.querySelectorAll('.tb button').forEach(b=>b.setAttribute(
  $('pop').innerHTML=POP.map(([i,n])=>`<button data-a="${ID[i]}" aria-pressed="${S.includes(ID[i])}">${n}</button>`).join('');$('el').innerHTML=EL.map((n,i)=>`<button data-e="${i}" aria-pressed="${W.includes(i)}">${n}</button>`).join('');
  $('em').hidden=W.length<2;$('em').innerHTML=[['a','Fraco contra todos'],['o','Basta ser fraco contra um']].map(([k,t])=>`<button data-m="${k}" aria-pressed="${MO==k}">${t}</button>`).join('');
  $('nm').innerHTML=[['v','💰 Vender um item'],['c','🛒 Comprar um item'],['g','🧙 Achar um NPC']].map(([k,t])=>`<button data-g="${k}" aria-pressed="${NM==k}">${t}</button>`).join('');$('wn').hidden=NM=='g';$('ql').textContent=NM=='g'?'Nome ou o que ele faz':'Nome do item';
- $('rc').innerHTML='';let L=null,f,t,o='';
+ $('rc').innerHTML='';let L=null,f=String,t,o='';
  if(T=='i'){L=itens();f=lin;t=['item','itens'];ord();if(L)o=S.map((a,k)=>D.at[a][3]?chip(OI,'s'+k,E(D.at[a][1]),G,Q):'').join('')+chip(OI,'n','📊 Nível',G,Q)+chip(OI,'a','🔤 Nome','de Z a A','de A a Z')}
  if(T=='m'){L=mons();f=mon;t=['monstro','monstros'];o=chip(OM,'x','⭐ XP','mais primeiro','menos primeiro')+chip(OM,'g','💰 Ouro','mais primeiro','menos primeiro')+chip(OM,'n','📊 Nível',G,Q)+chip(OM,'f','🎯 Fraqueza','mais fraco primeiro','menos fraco primeiro')}
  if(T=='n'){if(!V){$('n').textContent='Abrindo…';$('r').innerHTML='';$('or').innerHTML='';$('mo').hidden=true;gn();return}L=npcs();f=NM=='g'?npn:npi;t=NM=='g'?['NPC','NPCs']:['item','itens'];if(NM!='g')o=chip(ON,'p','💰 Preço',G,Q)+chip(ON,'a','🔤 Nome','de Z a A','de A a Z')}
@@ -154,7 +154,7 @@ function an(d){V=d;V.ct={};V.np.forEach(n=>V.ct[n[0]]=[0,0]);for(const i of V.it
  const c=$('ci').value||L0.ci||'',q=$('nq').value||L0.nq||'';$('ci').innerHTML='<option value="">Todas</option>'+[...new Set(V.np.map(n=>n[2]))].sort(cmp).map(x=>`<option>${E(x)}</option>`).join('');$('nq').innerHTML='<option value="">Todos</option>'+V.np.filter(n=>V.ct[n[0]].some(Boolean)).sort((a,b)=>cmp(nn(a),nn(b))).map(n=>`<option value="${E(n[0])}">${E(nn(n))} (${E(n[2])})</option>`).join('');$('ci').value=c;$('nq').value=q;L0={};if(T=='n')dr()}
 window.onhashchange=()=>{if(D){ha();dr()}};
 async function ler(t,k,f){let g;try{g=localStorage.getItem(k)}catch(x){}if(g)try{f(JSON.parse(g))}catch(x){g=null}
- for(let z=0;z<3;z++)try{const u=WK+'api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&formatversion=2&origin=*&maxage=1800&smaxage=1800&titles='+encodeURIComponent(t);const j=await(await fetch(u)).json(),s=j.query.pages[0].revisions[0].slots.main.content,c=s.slice(s.indexOf('[==[')+4,s.lastIndexOf(']==]'));if(c!=g){f(JSON.parse(c));try{localStorage.setItem(k,c)}catch(x){}}return}catch(x){await new Promise(r=>setTimeout(r,1500))}
+ for(let z=0;z<3;z++)try{const u=WK+'api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&formatversion=2&origin=*&maxage=1800&smaxage=1800&requestid=3&titles='+encodeURIComponent(t);const j=await(await fetch(u)).json(),s=j.query.pages[0].revisions[0].slots.main.content,c=s.slice(s.indexOf('[==[')+4,s.lastIndexOf(']==]'));if(c!=g){f(JSON.parse(c));try{localStorage.setItem(k,c)}catch(x){}}return}catch(x){await new Promise(r=>setTimeout(r,1500))}
  if(!g)$('n').textContent='Não consegui abrir agora. Espere um pouco e abra de novo.'}
 let gg=0;function gn(){if(gg)return;gg=1;ler('Módulo:Buscador/npcs','busn1',an).then(()=>{if(!V)gg=0})}
 ler('Módulo:Buscador/dados','busc2',ab);
