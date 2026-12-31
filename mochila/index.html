@@ -66,7 +66,7 @@ function linhas(i){const [t,d,o]=I[i],h=[];
 if(o.t){h.push(['T',`<ul>${o.t.map(k=>{const x=D.tr[k];return `<li>${wl(x[0],x[1])}${x[2]?' <small>('+E(x[2])+')</small>':''}: leve ${E(x[3])}. Você ganha <b>${E(x[4])}</b>.</li>`}).join('')}</ul>`])}
 if(o.a){const m=[...o.a].sort((a,b)=>b[1]-a[1]);h.push(['A',`Entra em ${m.length} receita${m.length>1?'s. A que mais pede usa <b>'+nf(m[0][1])+'</b>':'. Ela usa <b>'+nf(m[0][1])+'</b>'}.<ul>${m.map(([r,q])=>{const x=it(r),p=lojas(x[2])[0];return `<li>${wl(x[0],x[1])}${x[2].l>1?' <small>nível '+x[2].l+'</small>':''}: usa ${nf(q)}</li>`}).join('')}</ul>`])}
 if(o.r)h.push(['U',`Boa para ${o.r.split(';').map(x=>x.split(':')).map(([c,n])=>wl('O que vestir/'+c,c)+' <small>nível '+n+'+</small>').join(', ')}.`]);
-const l=lojas(o);if(l.length)h.push(['V',(o.t||o.a?'Sobrou? ':'')+`Quem paga mais: ${wl(l[0].n[0],l[0].n[1])} (${E(l[0].n[2])}), <b>${nf(l[0].p)}</b> de ouro.${l[1]?'<br><small>Outros: '+l.slice(1,6).map(x=>E(x.n[1])+' ('+E(x.n[2])+') '+nf(x.p)).join(' · ')+'</small>':''}`]);
+const l=lojas(o);if(l.length)h.push(['V',`Quem paga mais: ${wl(l[0].n[0],l[0].n[1])} (${E(l[0].n[2])}), <b>${nf(l[0].p)}</b> de ouro.${l[1]?'<br><small>Outros: '+l.slice(1,6).map(x=>E(x.n[1])+' ('+E(x.n[2])+') '+nf(x.p)).join(' · ')+'</small>':''}`]);
 else if(!o.t&&!o.a)h.push([kind(i)=='C'?'C':'N',kind(i)=='C'?'Nenhum NPC compra. Use enquanto caça ou ofereça a outro jogador.':'Não achamos uso para ele. Se for um item bom, anuncie no '+wl('Guias/Mercado Negro','Mercado Negro')+'.']);
 return h}
 function showI(i,push){cur=['i',i];const [t,d,o]=I[i],k=kind(i);const r=$('r');r.hidden=false;
@@ -98,7 +98,7 @@ if(d.add!=null){add(+d.add);b.textContent='✓';setTimeout(()=>{b.textContent=b.
 else if(d.i!=null){showI(+d.i);$('q').value=''}else if(d.m!=null){showM(+d.m);$('q').value=''}
 else if(d.q){const [i,n]=d.q.split(',').map(Number);B[i].q+=n;if(B[i].q<1)delete B[i];save();bag()}
 else if(d.s){const [i,n]=d.s.split(',').map(Number);B[i].s=!!n;save();bag()}
-else if(b.id=='lp'){B={};save();bag()}else if(b.id=='bv')$('m').scrollIntoView({block:'start'})});
+else if(b.id=='lp'){if(b.dataset.ok){B={};save();bag()}else{b.dataset.ok=1;b.textContent='Toque de novo';setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent='Esvaziar'}},3000)}}else if(b.id=='bv')$('m').scrollIntoView({block:'start'})});
 document.addEventListener('change',e=>{const i=e.target.dataset?.n;if(i!=null){const n=Math.min(99999,Math.floor(+e.target.value||0));if(n<1)delete B[i];else B[i].q=n;save();bag()}});
 $('q').addEventListener('input',sug);$('q').addEventListener('focus',sug);$('q').addEventListener('keydown',e=>{if(e.key=='Enter'){$('sg').querySelector('button')?.click();e.target.blur()}if(e.key=='Escape')$('sg').hidden=true});
 function hash(){const m=location.hash.match(/^#([im])=(.+)$/);if(!m)return;let t;try{t=decodeURIComponent(m[2]).replace(/_/g,' ')}catch(e){return}const A=m[1]=='i'?I:M,i=A.findIndex(x=>x[0]==t||x[1]==t);if(i>=0)(m[1]=='i'?showI:showM)(i,false)}
