@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Meu personagem agora: Exhio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Diga a sua classe e o seu nível. Veja o que vestir, onde caçar, que chefe matar, as próximas magias e as missões.">
+<meta property="og:title" content="O que fazer agora com o meu personagem no Exhio?">
+<meta property="og:description" content="Classe e nível: o que vestir, onde caçar, que chefe matar, magias e missões.">
+<style>
+:root{--r1:#6d0d00;--r2:#b3230a;--bg:#170d0b;--pa:#f7e1d4;--pb:#ecd5c8;--cd:#fff6ef;--ink:#2a1a14;--mut:#5d463b;--ln:#c9a792;--lk:#8a1c06;--ok:#256b2c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -10%,#5a1a0a,var(--bg) 60%);color:var(--ink);font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px}
+main{max-width:860px;margin:0 auto;background:var(--pa);border-radius:14px;box-shadow:0 6px 30px rgba(0,0,0,.5)}
+header{background:linear-gradient(90deg,var(--r1),var(--r2));color:#fff;padding:15px 18px;text-align:center;border-radius:14px 14px 0 0}
+h1{margin:0;font-size:clamp(22px,5.6vw,30px);line-height:1.15}header p{margin:5px 0 0;font-size:15.5px}
+section{padding:14px 16px}section+section{border-top:1px solid var(--ln)}
+h2{margin:0 0 8px;font-size:18.5px;line-height:1.25}
+a{color:var(--lk)}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--r2);outline-offset:2px}
+
+.fo{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center}.st{display:grid;place-items:center;width:104px;height:104px;border-radius:12px;background:radial-gradient(circle,#7a3a22,#1c0f12)}
+.sp{width:72px;height:72px;image-rendering:pixelated;zoom:1.2;background:url("https://static.wikia.nocookie.net/servidorexhio/images/1/1a/Wiki_2026_Exhio_Outfits_de_Vocacoes_Quadro_Fixo.png/revision/latest?cb=20261216185951&path-prefix=pt-br") 0 0/432px 288px no-repeat}
+.fi{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}label{display:block;font-weight:700;font-size:15.5px}
+select,input[type=number]{width:100%;min-height:48px;margin-top:4px;padding:0 10px;border:2px solid var(--ln);border-radius:10px;background:#fff;font-weight:700;font-size:17px}
+.nv{display:grid;grid-template-columns:44px 1fr 44px;gap:5px;margin-top:4px}.nv input{margin:0;text-align:center;padding:0}.nv button{border:2px solid var(--r2);border-radius:10px;background:var(--cd);color:var(--lk);font-weight:800;font-size:21px}
+.pq{display:flex;align-items:center;gap:9px;min-height:44px;margin-top:8px;font-weight:400}.pq input{width:22px;height:22px;accent-color:var(--r2)}
+.ix{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.ix a{display:inline-flex;align-items:center;min-height:40px;padding:2px 12px;border:1px solid var(--ln);border-radius:20px;background:var(--cd);text-decoration:none;font-size:15.5px}
+h3{margin:12px 0 7px;font-size:16.5px}ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px}
+.c{display:grid;grid-template-columns:40px 1fr;gap:2px 10px;padding:9px 11px;border:2px solid var(--ln);border-radius:12px;background:var(--cd);align-content:start}.c.g{border-color:#6f9a5b}
+.c .k{align-self:start}.c b{line-height:1.2}.c small{display:block;color:var(--mut);font-size:14.5px;line-height:1.35}.c .q{font-size:14px;color:var(--mut);font-weight:400}
+.ic{display:inline-block;width:32px;height:32px;background-repeat:no-repeat;image-rendering:pixelated;zoom:1.2}img.ic{object-fit:contain}.ic.e{display:grid;place-items:center;font-size:20px}
+.nt{margin:0 0 10px;color:var(--mut);font-size:15px}.nt.f{margin:10px 0 0}
+.px{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--pb);font-size:15.5px}
+.mo{min-height:44px;margin-top:9px;padding:3px 14px;border:2px solid var(--r2);border-radius:10px;background:transparent;color:var(--lk);font-weight:700}
+.bs{display:inline-flex;align-items:center;min-height:46px;margin-top:10px;padding:4px 15px;border-radius:11px;background:var(--r2);color:#fff;font-weight:800;text-decoration:none}
+footer{padding:13px 16px 16px;border-top:1px solid var(--ln);font-size:14.5px;color:var(--mut)}[hidden]{display:none!important}
+@media(max-width:560px){body{padding:8px}section{padding:12px}ul{grid-template-columns:1fr}.fo{grid-template-columns:1fr}.st{display:none}}
+</style></head><body><main>
+<header><h1>🧙 Meu personagem agora</h1><p>Diga a classe e o nível, e veja o que fazer</p></header>
+<section><div class="fo"><div class="st"><div class="sp" id="sp"></div></div><div><div class="fi"><label>Sua classe<select id="cl"></select></label><label>Seu nível<span class="nv"><button data-n="-1" aria-label="Menos um nível">−</button><input id="nv" type="number" inputmode="numeric" min="1" max="700" value="50" aria-label="Seu nível"><button data-n="1" aria-label="Mais um nível">+</button></span></label></div>
+<label class="pq"><input type="checkbox" id="pr"> Tenho Premium 👑</label></div></div><div class="ix"><a href="#vestir">👕 Vestir</a><a href="#cacar">🗺️ Caçar</a><a href="#chefe">👹 Chefe</a><a href="#magias">✨ Magias</a><a href="#missoes">📜 Missões</a></div></section>
+<div id="r" aria-live="polite"><section><p class="nt">Abrindo…</p></section></div>
+<footer>Tudo vem das páginas da wiki: <a id="l1">o que vestir</a>, <a id="l2">onde caçar</a>, <a id="l3">chefes</a> e <a id="l4">missões</a>. A roupa é uma sugestão feita pelas fichas dos itens.</footer></main>
+<script>
+const CL=[["Clérigo","Clérigo (classe)","Humano"],["Mago","Mago (classe)","Humano"],["Cavaleiro","Cavaleiro","Humano"],["Monge","Monge (classe)","Humano"],["Paladino","Paladino","Humano"],["Caçador","Caçador (classe)","Humano"],["Ladrão","Ladrão (classe)","Humano"],["Besteiro","Besteiro","Anão"],["Guardião","Guardião","Anão"],["Alquimista","Alquimista (classe)","Anão"],["Elemental","Elemental","Anão"],["Macumbeiro","Macumbeiro","Orc"],["Lanceiro","Lanceiro","Orc"],["Guerreiro","Guerreiro","Orc"],["Bárbaro","Bárbaro","Orc"],["Assassino","Assassino (classe)","Elfo"],["Arqueiro","Arqueiro (classe)","Elfo"],["Místico","Místico (classe)","Elfo"],["Druida","Druida (classe)","Elfo"],["Necromante","Necromante (classe)","Morto-vivo"],["Feiticeiro","Feiticeiro","Morto-vivo"],["Vampiro","Vampiro (classe)","Morto-vivo"],["Fanático","Fanático","Morto-vivo"]];
+const WK='https://servidorexhio.fandom.com/pt-br/',ST='https://static.wikia.nocookie.net/servidorexhio/images/',$=i=>document.getElementById(i);
+const AT={i1:'4/4a/Wiki_2026_Exhio_Itens_01.png',i2:'3/37/Wiki_2026_Exhio_Itens_02.png',m1:'d/db/Wiki_2026_Exhio_Retratos_01.png',m2:'e/ec/Wiki_2026_Exhio_Retratos_02.png',b1:'1/12/Wiki_2026_Exhio_Besti%C3%A1rio_01.png'};
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),nf=n=>n.toLocaleString('pt-BR');
+const url=p=>ST+p+'/revision/latest?path-prefix=pt-br',hr=t=>{const[a,b]=t.split('#');return WK+'wiki/'+a.split('/').map(x=>encodeURIComponent(x.replace(/ /g,'_'))).join('/')+(b?'#'+encodeURIComponent(b.replace(/ /g,'_')):'')};
+const li=(t,n)=>t?`<a href="${E(hr(t))}" target="_blank" rel="noopener">${E(n)}</a>`:E(n);
+function ic(c,e){if(!c)return `<span class="ic e k">${e}</span>`;if(c[0]=='F')return `<img class="ic k" alt="" loading="lazy" src="${url(c.slice(1))}">`;const[a,x,y]=c.split(','),w=a[0]=='i'?1024:512;return `<span class="ic k" style="background-image:url('${url(AT[a])}');background-size:${w}px ${w}px;background-position:-${x*32}px -${y*32}px"></span>`}
+const EM={'Físico':['👊',0],Fogo:['🔥',1],Gelo:['❄️',2],Energia:['⚡',3],Veneno:['☠️',4],Trevas:['🌑',5],Luz:['☀️',6]};
+const BU='https://andrektn59.github.io/calculadoras-exhio/buscador/';
+let D,MM=6;
+const sec=(id,h,x)=>`<section id="${id}"><h2>${h}</h2>${x}</section>`,cd=(i,x,g)=>`<li class="c${g?' g':''}">${i}<div>${x}</div></li>`;
+const it=k=>{const i=D.it[k];return{p:i[0]===1?i[1]:i[0],n:i[1],l:i[2],i:i[3],w:i[4]}};
+function vestir(c,n){const R=D.r[c];let b=R[0];for(const x of R)if(x[0]<=n)b=x;const i=R.indexOf(b),nx=R[i+1];
+ const L=b[1].map(([s,a,z])=>{const x=it(a),y=z!=null?it(z):0;return cd(ic(x.i,D.sl[s][0]),`<small>${D.sl[s][1]}</small><b>${li(x.p,x.n)}</b>${x.l?` <span class="q">nível ${x.l}</span>`:''}<small>${E(x.w)}</small>${y?`<small>💎 Mais raro: ${li(y.p,y.n)}${y.w?' · '+E(y.w):''}</small>`:''}`)}).join('');
+ let p='';if(nx){const t=nx[1].filter(([s,a])=>!b[1].some(q=>q[1]==a)).map(([s,a])=>{const x=it(a);return `${D.sl[s][0]} ${li(x.p,x.n)}`});if(t.length)p=`<p class="px">⏭️ <b>No nível ${nx[0]} você troca:</b> ${t.join(' · ')}</p>`}
+ return sec('vestir','👕 O que vestir',(n<b[0]?`<p class="nt">A partir do nível ${b[0]}, quando você já tem classe.</p>`:'')+`<ul>${L}</ul>${p}<p class="nt f">${li('O que vestir/'+c,'Ver todos os níveis de '+c)}</p>`)}
+function cacar(c,n,pr){const el=D.el[c]||[];const A=(D.c[c]||[]).flatMap(x=>x[1]).filter(x=>x[2]<=n+5).sort((a,b)=>b[2]-a[2]).slice(0,5);
+ const B=D.l.filter(l=>l[1]<=n+2&&l[1]>=Math.min(n*.6,220)&&(pr||!l[10])).map(l=>[l,l[4].includes(c)?1:l[5].includes(c)?-1:0]).sort((a,b)=>b[1]-a[1]||b[0][1]-a[0][1]).slice(0,6);
+ let h='';if(el.length)h+=`<p class="nt">${E(c)} bate mais de ${el.map(e=>EM[e]?EM[e][0]+' <b>'+e+'</b>':e).join(', ')}.</p>`;else h+='<p class="nt">Druida ataca mais com 🌿 <b>natureza</b>, e o jogo não mostra quem é fraco contra ela.</p>';
+ if(A.length)h+=`<h3>Fracos contra você</h3><ul>${A.map(x=>cd('<span class="ic e k">📍</span>',`<b>${li(x[0],x[1])}</b><small>Monstros por volta do nível ${x[2]} · ${E(x[3])}</small>`,1)).join('')}</ul>`;
+ if(B.length)h+=`<h3>Lugares com guia completo</h3><ul>${B.map(([l,g])=>cd(`<span class="ic e k">${g>0?'👍':g<0?'⚠️':'🗺️'}</span>`,`<b>${li(l[0],l[0].replace(/ \((MASMORRA|lugar|quest)\)/,''))}</b>${l[10]?' 👑':''} <span class="q">nível ${l[1]}</span>${l[2]?`<small>📍 ${E(l[2])}</small>`:''}${g?`<small>${g>0?'Bom para '+c:c+' rende menos aqui'}</small>`:''}${l[3].length?`<small>👹 ${l[3].map(q=>li(q[0],q[1])+(q[2]?' '+q[2]:'')).join(' · ')}</small>`:''}`,g>0)).join('')}</ul>`;
+ const es=el.map(e=>EM[e]&&EM[e][1]).filter(x=>x!=null).sort();h+=`<a class="bs" target="_blank" rel="noopener" href="${BU}#monstros&${es.length?'e='+es.join('.')+(es.length>1?'&q=1':'')+'&':''}n1=${Math.max(1,Math.round(n*.6))}&n2=${n+5}">🔎 Ver os monstros no Buscador</a>`;
+ return sec('cacar','🗺️ Onde caçar',h)}
+function chefe(c,n,pr){const em=(D.el[c]||[]).map(e=>EM[e]&&EM[e][0]).filter(Boolean);
+ const L=D.b.filter(b=>b[3]<=n&&b[3]>=n*.45&&(pr||!b[9])).map(b=>{const w=b[5].split(/ (?=[^\s\d-])/).filter(x=>em.some(e=>x.startsWith(e))),im=em.length&&em.every(e=>b[6].includes(e));return[b,(w.length?4:0)-(im?5:0)-b[2]*2+b[3]/n*4,w]}).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ if(!L.length)return sec('chefe','👹 Que chefe matar',`<p class="nt">Ainda é cedo para chefe. ${li('Que chefe eu consigo matar','Ver todos')}</p>`);
+ return sec('chefe','👹 Que chefe matar',`<p class="nt">🟢 perto de um monstro comum · 🟡 já é briga de chefe · 🔴 vá em grupo. É uma pista pela XP, não uma certeza.</p><ul>${L.map(([b,s,w])=>cd(ic(b[11],'👹'),`<b>${['🟢','🟡','🔴'][b[2]]} ${li(b[0],b[1]||b[0])}</b>${b[9]?' 👑':''}${b[10]?' 🏝️':''} <span class="q">nível ${b[3]} · ${nf(b[4])} XP</span>${b[5]?`<small>✅ Leve: ${E(b[5])}</small>`:''}${b[6]?`<small>🚫 Evite: ${E(b[6])}</small>`:''}${b[7]?`<small>🛡️ Proteja-se de: ${E(b[7])}</small>`:''}${b[8]?`<small>🎁 ${E(b[8])}</small>`:''}`,w.length)).join('')}</ul><p class="nt f">Borda verde: fraco contra o seu elemento. ${li('Que chefe eu consigo matar','Ver todos os chefes')}</p>`)}
+function magias(c,n){const M=(D.m[c]||[]).map(k=>D.mg[k]).sort((a,b)=>a[4]-b[4]),t=M.filter(m=>m[4]<=n),f=M.filter(m=>m[4]>n);
+ const g=(m,x)=>cd(`<span class="ic e k">${m[3]?m[3].split(' ')[0]:/^Cura/.test(m[2])?'💚':'🛡️'}</span>`,`<b>${li(m[0],m[1])}</b> <span class="q">nível ${m[4]}${m[5]?' · nível mágico '+m[5]:''}</span><small>${E(m[2])}</small>${x?`<small>${m[4]-n==1?'Falta 1 nível':'Faltam '+(m[4]-n)+' níveis'}</small>`:''}`);
+ return sec('magias','✨ Magias',(f.length?`<h3>As próximas</h3><ul>${f.slice(0,4).map(m=>g(m,1)).join('')}</ul>`:`<p class="nt">Você já tem nível para todas as magias de ${E(c)}.</p>`)+(t.length?`<h3>As últimas que você liberou</h3><ul>${t.slice(-4).reverse().map(m=>g(m)).join('')}</ul>`:'')+`<p class="nt f">${li('Classes e Magias/Magias por profissão/'+c,'Ver todas as magias de '+c)}</p>`)}
+const fx=p=>/Vida \+|Mana \+|Capacidade \+|N[ií]vel m[aá]gico \+/i.test(p);
+function missoes(c,n){const L=D.mi.filter(m=>m[1]<=n&&m[1]>=Math.min(n-12,n*.8)).map(m=>[m,(fx(m[3])?3:0)+(/^Naridian/.test(m[4])&&n>25?-2:0)+m[1]/n]).sort((a,b)=>b[1]-a[1]);
+ const q=D.q.filter(q=>q[2]<=n&&q[2]>=n-40).sort((a,b)=>b[2]-a[2]).slice(0,4);
+ return sec('missoes','📜 Missões',`<p class="nt">Primeiro as que dão bônus <b>para sempre</b>. Missão de caça é uma por vez: pegar outra zera a contagem.</p>${L.length?`<ul>${L.slice(0,MM).map(([m])=>{const nm=D.np[m[0]]||m[0],a=m[5]===1?m[2].replace(/^\d+× /,''):m[5];return cd(ic(m[6],'📜'),`<b>${a?m[2].replace(/^(\d+× )?(.*)$/,(z,q,t)=>(q||'')+li(a,t)):E(m[2])}</b> <span class="q">nível ${m[1]}</span><small>🎁 ${E(m[3])}</small><small>🧙 ${li(m[0],nm)} (${E(m[4])})</small>`,fx(m[3]))}).join('')}</ul>${L.length>MM?`<button class="mo" id="mm">Mostrar mais (${L.length-MM})</button>`:''}`:'<p class="nt">Nenhuma missão perto do seu nível.</p>'}${q.length?`<h3>Quests</h3><ul>${q.map(q=>cd('<span class="ic e k">🏆</span>',`<b>${li(q[4],q[0])}</b> <span class="q">nível ${q[2]}</span>${q[1]!='—'?`<small>📍 ${E(q[1])}</small>`:''}<small>🎁 ${E(q[3])}</small>`)).join('')}</ul>`:''}<p class="nt f">${li('Missões por prêmio','Missões por prêmio')} · ${li('Missões por cidade','Missões por cidade')}</p>`)}
+function dr(){if(!D)return;const c=$('cl').value,n=Math.max(1,Math.min(700,+$('nv').value||1)),pr=$('pr').checked,i=CL.findIndex(x=>x[0]==c)+1;$('sp').style.backgroundPosition=`-${i%6*72}px -${Math.floor(i/6)*72}px`;
+ $('r').innerHTML=(n<8?`<section><p class="px" style="margin:0">Até o nível 8 todo mundo é Noob. Siga o ${li('Guia do iniciante','Guia do iniciante')} e escolha a classe no nível 8.</p></section>`:'')+vestir(c,n)+cacar(c,n,pr)+chefe(c,n,pr)+magias(c,n)+missoes(c,n);
+ try{localStorage.setItem('pers1',JSON.stringify([c,n,pr]))}catch(x){}try{history.replaceState(0,'','?c='+encodeURIComponent(c)+'&n='+n+(pr?'&p=1':'')+(/^#(vestir|cacar|chefe|magias|missoes)$/.test(location.hash)?location.hash:''))}catch(x){}}
+{const G={};CL.forEach(c=>(G[c[2]]=G[c[2]]||[]).push(c[0]));const PL={Humano:'Humanos','Anão':'Anões',Orc:'Orcs',Elfo:'Elfos','Morto-vivo':'Mortos-vivos'};$('cl').innerHTML=Object.keys(G).map(g=>`<optgroup label="${PL[g]||g}">${G[g].map(c=>`<option>${c}</option>`).join('')}</optgroup>`).join('');
+ const p=new URLSearchParams(location.search);let s;try{s=JSON.parse(localStorage.getItem('pers1'))}catch(x){}const c=p.get('c')||s&&s[0];if(c&&CL.some(x=>x[0]==c))$('cl').value=c;$('nv').value=+p.get('n')||s&&s[1]||50;$('pr').checked=p.has('c')?p.has('p'):!!(s&&s[2]);
+ [['l1','O que vestir'],['l2','Mundo/Onde caçar'],['l3','Que chefe eu consigo matar'],['l4','Missões e NPCs']].forEach(([i,t])=>$(i).href=hr(t))}
+$('cl').onchange=$('pr').onchange=()=>{MM=6;dr()};$('nv').oninput=()=>{MM=6;+$('nv').value&&dr()};
+document.addEventListener('click',x=>{const b=x.target.closest('button');if(!b)return;if(b.dataset.n){$('nv').value=Math.max(1,Math.min(700,(+$('nv').value||1)+ +b.dataset.n));MM=6;dr()}else if(b.id=='mm'){MM+=12;const y=scrollY;dr();scrollTo(0,y)}});
+(async()=>{let g;try{g=localStorage.getItem('perd1')}catch(x){}if(g)try{D=JSON.parse(g);dr()}catch(x){g=null}
+ for(let z=0;z<3;z++)try{const u=WK+'api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&formatversion=2&origin=*&maxage=1800&smaxage=1800&titles='+encodeURIComponent('Módulo:Meu personagem/dados');const j=await(await fetch(u)).json(),s=j.query.pages[0].revisions[0].slots.main.content,c=s.slice(s.indexOf('[==[')+4,s.lastIndexOf(']==]'));if(c!=g){D=JSON.parse(c);dr();try{localStorage.setItem('perd1',c)}catch(x){}}return}catch(x){await new Promise(r=>setTimeout(r,1500))}
+ if(!g)$('r').innerHTML='<section><p class="nt">Não consegui abrir agora. Espere um pouco e abra de novo.</p></section>'})();
+
+</script></body></html>
