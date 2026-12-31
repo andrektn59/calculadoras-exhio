@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<title>Buscador do Exhio: itens e monstros</title>
+<title>Buscador do Exhio: itens, monstros e NPCs</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Ache o item pelo bônus e o monstro pela fraqueza, no seu nível.">
-<meta property="og:title" content="Buscador do Exhio: itens e monstros">
-<meta property="og:description" content="Diga o bônus que você quer, o tipo de item e o seu nível. Ou ache o monstro pela fraqueza.">
+<meta name="description" content="Ache o item pelo bônus, o monstro pela fraqueza e o NPC que paga mais. Compare dois itens.">
+<meta property="og:title" content="Buscador do Exhio: itens, monstros e NPCs">
+<meta property="og:description" content="Item pelo bônus, monstro pela fraqueza, NPC que paga mais e comparação de dois itens.">
 <style>
 :root{--r1:#6d0d00;--r2:#b3230a;--bg:#170d0b;--pa:#f7e1d4;--pb:#ecd5c8;--cd:#fff6ef;--ink:#2a1a14;--mut:#5d463b;--ln:#c9a792;--lk:#8a1c06;--ok:#256b2c}
 *{box-sizing:border-box;min-width:0}
@@ -17,7 +17,7 @@ section{padding:14px 16px}section+section{border-top:1px solid var(--ln)}
 h2{margin:0 0 8px;font-size:18.5px;line-height:1.25}
 a{color:var(--lk)}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--r2);outline-offset:2px}
-.tb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tb button{min-height:50px;border:2px solid var(--ln);border-radius:11px;background:var(--cd);font-weight:800;font-size:18px}
+.tb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.tb button{min-height:50px;border:2px solid var(--ln);border-radius:11px;background:var(--cd);font-weight:800;font-size:18px}
 [aria-pressed=true]{background:var(--r2)!important;border-color:var(--r2)!important;color:#fff!important}
 .ch{display:flex;flex-wrap:wrap;gap:7px}.ch button{min-height:42px;padding:4px 12px;border:1px solid var(--ln);border-radius:21px;background:var(--cd);font-size:15.5px}
 .ch button:hover{border-color:var(--r2)}
@@ -37,20 +37,33 @@ ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(
 .mo{display:block;width:100%;min-height:48px;margin-top:10px;border:0;border-radius:11px;background:var(--r2);color:#fff;font-weight:800}
 footer{padding:13px 16px 16px;border-top:1px solid var(--ln);font-size:14.5px;color:var(--mut)}
 [hidden]{display:none!important}
-@media(max-width:560px){body{padding:8px}section{padding:12px}ol{grid-template-columns:1fr}.g3{grid-template-columns:1fr 1fr}.g3 label:last-child{grid-column:1/-1}}
+.or{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 10px}.or span{font-weight:700;font-size:15.5px}.or button{min-height:42px;padding:3px 13px;border:1px solid var(--ln);border-radius:21px;background:var(--cd);font-size:15.5px}
+li{position:relative}.cb{position:absolute;top:7px;right:7px;width:42px;height:42px;border:1px solid var(--ln);border-radius:10px;background:var(--pa);font-size:18px;line-height:1}.cb:hover{border-color:var(--r2)}li.w .c{padding-right:56px}li.w .v{margin-right:-44px}
+.pr{grid-column:1/-1;font-size:15px;line-height:1.35}.pr b{color:#1d4a22}.pr a{font-weight:700}.pr details{margin-top:3px}.pr summary{cursor:pointer;color:var(--lk);min-height:32px;display:flex;align-items:center;font-weight:700}.pr ul{margin:2px 0 0;padding:0;list-style:none}.pr li{padding:3px 0;border-top:1px solid var(--pb)}
+.nb{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}.nb button{min-height:40px;padding:2px 12px;border:2px solid var(--r2);border-radius:10px;background:transparent;color:var(--lk);font-weight:700;font-size:15px}
+.np{width:40px;height:40px;background-image:url("https://static.wikia.nocookie.net/servidorexhio/images/b/b1/Exhio_NPCs_2026.png/revision/latest?path-prefix=pt-br");background-size:680px 240px;image-rendering:pixelated}
+.cp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sd{position:relative;padding:10px;border-radius:12px;background:var(--cd);border-top:6px solid #a8320f}.sd.z{border-color:#1f5fa8}.sd .o{min-height:86px;margin-top:9px;text-align:center}.sd .o b{display:block;line-height:1.2}.sd .o b a{overflow-wrap:anywhere}.sd .o small{color:var(--mut);font-size:14px}
+.sg{position:absolute;left:0;right:0;z-index:5;margin:2px 0 0;padding:4px;list-style:none;background:#fff;border:2px solid var(--r2);border-radius:10px;max-height:300px;overflow:auto;box-shadow:0 8px 20px rgba(0,0,0,.3);display:block}.sg button{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:3px 6px;border:0;background:none;text-align:left;line-height:1.15}.sg button:hover{background:var(--pa)}.sg small{color:var(--mut)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{padding:7px 6px;border-top:1px solid var(--ln);text-align:center;font-size:16px;overflow-wrap:anywhere}td:nth-child(2){font-size:15px;color:var(--mut);width:40%}th{background:var(--pb);font-size:15.5px}.bt{background:#dcecd2;color:#1d4a22;font-weight:800}.bt small{display:block;font-weight:700;font-size:13.5px}
+.rs{margin:0 0 12px;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}.rs li{padding:9px 11px;border-radius:10px;background:var(--cd);border-left:6px solid #a8320f}.rs li:last-child{border-color:#1f5fa8}
+.g2 label:last-child:nth-child(odd){grid-column:1/-1}
+@media(max-width:560px){.tb{grid-template-columns:1fr 1fr}.cp,.rs{gap:7px}.sd{padding:8px}td,th{padding:7px 4px;font-size:15px}td:nth-child(2){font-size:14px}body{padding:8px}section{padding:12px}ol{grid-template-columns:1fr}.g3{grid-template-columns:1fr 1fr}.g3 label:last-child{grid-column:1/-1}}
 </style></head><body><main>
-<header><h1>🔎 Buscador do Exhio</h1><p>Ache o item pelo bônus, ou o monstro pela fraqueza</p></header>
-<section><div class="tb"><button data-t="i">⚔️ Itens</button><button data-t="m">👹 Monstros</button></div></section>
+<header><h1>🔎 Buscador do Exhio</h1><p>Itens, monstros, NPCs e comparação de itens</p></header>
+<section><div class="tb"><button data-t="i">⚔️ Itens</button><button data-t="m">👹 Monstros</button><button data-t="n">🧙 NPCs</button><button data-t="c">⚖️ Comparar</button></div></section>
 <div id="fi">
 <section><h2>1. Que bônus você quer?</h2><div class="se" id="se"></div><div class="ch" id="pop"></div>
 <label class="mt">Outro bônus<select id="ob"></select></label><p class="nt">Pode juntar até 3. Aparecem os itens que têm todos.</p></section>
 <section><h2>2. O tipo e o seu nível</h2><div class="g3"><label>Tipo de item<select id="ct"></select></label><label>Seu nível<input id="nv" type="number" inputmode="numeric" min="1" max="999" placeholder="Qualquer"></label><label>Nome do item<input id="qi" type="search" placeholder="Opcional" autocomplete="off"></label></div></section></div>
 <div id="fm" hidden>
-<section><h2>1. Você bate com qual elemento?</h2><div class="ch" id="el"></div><p class="nt">Aparecem os monstros fracos contra ele. Quem tem -50% é mais fraco do que quem tem -10%.</p></section>
-<section><h2>2. Nível e tipo</h2><div class="g2"><label>Do nível<input id="n1" type="number" inputmode="numeric" min="1" max="999" placeholder="1"></label><label>Até o nível<input id="n2" type="number" inputmode="numeric" min="1" max="999" placeholder="Qualquer"></label><label>Tipo<select id="hi"><option value="">Todos</option><option value="0" selected>Só comuns</option><option value="1">Subchefes</option><option value="2">Chefes</option></select></label><label>Família<select id="fa"></select></label><label>Região<select id="rg"></select></label><label>Nome do monstro<input id="qm" type="search" placeholder="Opcional" autocomplete="off"></label></div>
-<label class="mt">Ordem<select id="om"><option value="x">Mais XP</option><option value="g">Mais ouro</option><option value="n">Nível, do menor para o maior</option><option value="f">Mais fraco no elemento</option></select></label></section></div>
-<section aria-live="polite"><div class="tp"><b id="n">Abrindo…</b><div><button id="cp">🔗 Copiar o link</button><button id="lp">Limpar</button></div></div><ol id="r"></ol><button class="mo" id="mo" hidden>Mostrar mais</button></section>
-<footer>Dados do Compêndio do Exhio. Clique no nome para abrir a página na wiki. Veja também <a href="https://servidorexhio.fandom.com/pt-br/wiki/Itens/Filtros">itens por bônus</a>, <a href="https://servidorexhio.fandom.com/pt-br/wiki/O_que_vestir">o que vestir</a> e <a href="https://servidorexhio.fandom.com/pt-br/wiki/Mundo/Onde_ca%C3%A7ar">onde caçar</a>.</footer></main>
+<section><h2>1. Você bate com qual elemento?</h2><div class="ch" id="el"></div><div class="ch mt" id="em" hidden></div><p class="nt">Pode marcar mais de um. Quem tem -50% é mais fraco do que quem tem -10%.</p></section>
+<section><h2>2. Nível e tipo</h2><div class="g2"><label>Do nível<input id="n1" type="number" inputmode="numeric" min="1" max="999" placeholder="1"></label><label>Até o nível<input id="n2" type="number" inputmode="numeric" min="1" max="999" placeholder="Qualquer"></label><label>Tipo<select id="hi"><option value="">Todos</option><option value="0" selected>Só comuns</option><option value="1">Subchefes</option><option value="2">Chefes</option></select></label><label>Família<select id="fa"></select></label><label>Região<select id="rg"></select></label><label>Premium<select id="pm"><option value="">Tanto faz</option><option value="1">Lugar sem Premium</option><option value="2">Lugar Premium 👑</option></select></label><label>Nome do monstro<input id="qm" type="search" placeholder="Opcional" autocomplete="off"></label></div>
+</section></div>
+<div id="fn" hidden><section><h2>O que você quer fazer?</h2><div class="ch" id="nm"></div>
+<div class="g3 mt"><label><span id="ql">Nome do item</span><input id="qn" type="search" placeholder="Opcional" autocomplete="off"></label><label>Cidade<select id="ci"></select></label><label id="wn">NPC<select id="nq"></select></label></div></section></div>
+<div id="fc" hidden><section><h2>Escolha os dois itens</h2><div class="cp"><div class="sd"><input id="ca" type="search" placeholder="1º item" aria-label="Primeiro item" autocomplete="off"><ul class="sg" id="sa" hidden></ul><div class="o" id="oa"></div></div><div class="sd z"><input id="cb" type="search" placeholder="2º item" aria-label="Segundo item" autocomplete="off"><ul class="sg" id="sb" hidden></ul><div class="o" id="ob2"></div></div></div></section></div>
+<section aria-live="polite"><div class="tp"><b id="n">Abrindo…</b><div><button id="cp">🔗 Copiar o link</button><button id="lp">Limpar</button></div></div><div class="or" id="or"></div><ol id="r"></ol><div id="rc"></div><button class="mo" id="mo" hidden>Mostrar mais</button></section>
+<footer>Dados do Compêndio do Exhio e das lojas dos NPCs. Clique no nome para abrir a página na wiki. Veja também <a href="https://servidorexhio.fandom.com/pt-br/wiki/Itens/Filtros">itens por bônus</a>, <a href="https://servidorexhio.fandom.com/pt-br/wiki/O_que_vestir">o que vestir</a> e <a href="https://servidorexhio.fandom.com/pt-br/wiki/Mundo/Onde_ca%C3%A7ar">onde caçar</a>.</footer></main>
 <script>
 const WK='https://servidorexhio.fandom.com/pt-br/',ST='https://static.wikia.nocookie.net/servidorexhio/images/',$=i=>document.getElementById(i);
 const AT={i1:'4/4a/Wiki_2026_Exhio_Itens_01.png',i2:'3/37/Wiki_2026_Exhio_Itens_02.png',m1:'d/db/Wiki_2026_Exhio_Retratos_01.png',m2:'e/ec/Wiki_2026_Exhio_Retratos_02.png',b1:'1/12/Wiki_2026_Exhio_Besti%C3%A1rio_01.png'};
@@ -59,38 +72,90 @@ const url=p=>ST+p+'/revision/latest?path-prefix=pt-br',hr=t=>WK+'wiki/'+encodeUR
 function ic(c,e){if(!c)return `<span class="ic e k">${e}</span>`;if(c[0]=='F')return `<img class="ic k" alt="" loading="lazy" src="${url(c.slice(1))}">`;const[a,x,y]=c.split(','),w=a[0]=='i'?1024:512;return `<span class="ic k" style="background-image:url('${url(AT[a])}');background-size:${w}px ${w}px;background-position:-${x*32}px -${y*32}px"></span>`}
 const POP=[['bonusxp','⭐ XP'],['bonus-de-espolios','🎁 Loot'],['bonus-de-grana','💰 Ouro'],['vidamaxima','❤️ Vida'],['vida-maxima-percentual','❤️ Vida %'],['mana-maxima-fixa','🔷 Mana'],['mana-maxima-percentual','🔷 Mana %'],['nivel-magico','🔮 Nível mágico'],['chance-de-critico','🎯 Crítico'],['ataque-poderoso','⚔️ Ataque poderoso'],['sugar-vida','🩸 Sugar vida'],['sugar-mana','🌀 Sugar mana'],['resistencia-todos','🧿 Resistência a tudo'],['velocidade','👟 Velocidade'],['capacidade','🎒 Capacidade']];
 const EL=['👊 Físico','🔥 Fogo','❄️ Gelo','⚡ Energia','☠️ Veneno','🌑 Trevas','☀️ Luz'],HI=['','Subchefe','Chefe'];
-let D,T='i',S=[],e=-1,N=30,ID={};
+let D,V,T='i',S=[],W=[],MO='a',N=30,ID={},IX={},OI={k:'s0',d:-1},OM={k:'x',d:-1},ON={k:'p',d:-1},NM='v',CP=[null,null],L0={};
 const val=(i,a)=>{for(let k=0;k<i[6].length;k+=2)if(i[6][k]==a)return i[6][k+1]};
 const fv=(a,v)=>{const x=D.at[a];return typeof v=='number'?(v>0&&!x[5]&&!/^(x| sqm| segundos)/.test(x[4])?'+':'')+nf(v)+(v==1&&x[4]==' segundos'?' segundo':x[4]):v};
+const nm=i=>i[1]||i[0],cmp=(a,b)=>a.localeCompare(b,'pt');
 function itens(){const c=$('ct').value,n=+$('nv').value||1e4,q=nz($('qi').value.trim());if(!S.length&&!q&&c==='')return null;
- let L=D.it.filter(i=>!(i[5]&1)&&i[2]<=n&&(c===''||i[3]==c)&&(!q||nz(i[1]||i[0]).includes(q))).map(i=>[i,S.map(a=>val(i,a))]).filter(x=>x[1].every((v,k)=>v!=null&&(typeof v!='number'||v>0||D.at[S[k]][5])));
- if(S.length&&D.at[S[0]][3]){const s=D.at[S[0]][5]?1:-1;L.sort((a,b)=>s*(a[1][0]-b[1][0])||(a[1][1]!=null&&typeof a[1][1]=='number'?b[1][1]-a[1][1]:0)||a[0][2]-b[0][2])}else L.sort((a,b)=>b[0][2]-a[0][2]);return L}
-const lin=([i,V])=>{let v=S.map((a,k)=>`<span${V[k]<0?' class="n"':''}>${E(D.at[a][1].replace(/^\S+ (?=[A-Z])/u,m=>/[a-z]/i.test(m)?m:''))}: ${E(fv(a,V[k]))}</span>`).join('');
+ const L=D.it.filter(i=>!(i[5]&1)&&i[2]<=n&&(c===''||i[3]==c)&&(!q||nz(nm(i)).includes(q))).map(i=>[i,S.map(a=>val(i,a))]).filter(x=>x[1].every((v,k)=>v!=null&&(typeof v!='number'||v>0||D.at[S[k]][5])));
+ const o=ord().k,d=OI.d;return L.sort((a,b)=>o=='a'?d*cmp(nm(a[0]),nm(b[0])):o=='n'?d*(a[0][2]-b[0][2])||cmp(nm(a[0]),nm(b[0])):d*(a[1][+o[1]]-b[1][+o[1]])||a[0][2]-b[0][2])}
+const ord=()=>{const ok=OI.k=='n'||OI.k=='a'||(S[+OI.k[1]]!=null&&D.at[S[+OI.k[1]]][3]);if(!ok){const k=S.findIndex(a=>D.at[a][3]);OI=k>=0?{k:'s'+k,d:D.at[S[k]][5]?1:-1}:{k:'n',d:-1}}return OI};
+const lin=([i,X])=>{let v=S.map((a,k)=>`<span${X[k]<0?' class="n"':''}>${E(at1(a))}: ${E(fv(a,X[k]))}</span>`).join('');
  if(!S.length){let o=[];for(let k=0;k<i[6].length&&o.length<4;k+=2){const x=D.at[i[6][k]];if(x[3]&&x[2]!=8&&x[0]!='peso'&&i[6][k+1]>0)o.push(`<span class="x">${E(x[1])} ${E(fv(i[6][k],i[6][k+1]))}</span>`)}v=o.join('')}
- return `<li><a class="c" href="${hr(i[0])}" target="_blank" rel="noopener">${ic(i[4],'📦')}<div><b>${E(i[1]||i[0])}</b><small>Nível ${i[2]} · ${E(D.cats[i[3]])}</small>${i[5]&2?'<small>❔ Ainda não se sabe onde pega</small>':''}</div><div class="v">${v}</div></a></li>`};
-function mons(){const a=+$('n1').value||0,b=+$('n2').value||1e4,h=$('hi').value,f=$('fa').value,g=$('rg').value,q=nz($('qm').value.trim()),o=$('om').value;
- let L=D.mo.filter(m=>m[2]>=a&&m[2]<=b&&(h===''||m[6]==h)&&(f===''||m[7]==f)&&(g===''||m[9].includes(+g))&&(!q||nz(m[1]||m[0]).includes(q))&&(e<0||m[5][e]<0));
- const k={x:m=>-m[3],g:m=>-m[4],n:m=>m[2],f:m=>e<0?-m[3]:m[5][e]}[o];return L.sort((x,y)=>k(x)-k(y)||y[3]-x[3])}
-const mon=m=>{const w=m[5].map((v,i)=>[v,i]).filter(x=>x[0]<0).sort((a,b)=>a[0]-b[0]);return `<li><a class="c" href="${hr(m[0])}" target="_blank" rel="noopener">${ic(m[8],'👹')}<div><b>${E(m[1]||m[0])}</b><small>Nível ${m[2]}${HI[m[6]]?' · 👑 '+HI[m[6]]:''}${m[3]?' · ⭐ '+nf(m[3])+' XP':''}${m[4]?' · 💰 '+nf(m[4]):''}</small>${m[10]?`<small>📍 ${E(m[10])}</small>`:''}</div><div class="v">${w.map(([v,i])=>`<span${i==e?'':' class="x"'}>${EL[i]} ${v}%</span>`).join('')||'<span class="x">Sem fraqueza</span>'}</div></a></li>`};
-function dr(){document.querySelectorAll('.tb button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==T));$('fi').hidden=T!='i';$('fm').hidden=T!='m';
+ return `<li class="w"><a class="c" href="${hr(i[0])}" target="_blank" rel="noopener">${ic(i[4],'📦')}<div><b>${E(nm(i))}</b><small>Nível ${i[2]} · ${E(D.cats[i[3]])}</small>${i[5]&2?'<small>❔ Ainda não se sabe onde pega</small>':''}</div><div class="v">${v}</div></a><button class="cb" data-k="${IX[i[0]]}" title="Comparar" aria-label="Comparar ${E(nm(i))}">⚖️</button></li>`};
+const at1=a=>D.at[a][1].replace(/^\S+ (?=[A-Z])/u,m=>/[a-z]/i.test(m)?m:'');
+const fr=m=>W.length?W.reduce((s,e)=>s+m[5][e],0):Math.min(...m[5]);
+function mons(){const a=+$('n1').value||0,b=+$('n2').value||1e4,h=$('hi').value,f=$('fa').value,g=$('rg').value,p=+$('pm').value,q=nz($('qm').value.trim());
+ const L=D.mo.filter(m=>m[2]>=a&&m[2]<=b&&(h===''||m[6]==h)&&(f===''||m[7]==f)&&(g===''||m[9].includes(+g))&&(!p||(m[11]&p))&&(!q||nz(m[1]||m[0]).includes(q))&&(!W.length||(MO=='a'?W.every(e=>m[5][e]<0):W.some(e=>m[5][e]<0))));
+ const k={x:m=>m[3],g:m=>m[4],n:m=>m[2],f:m=>-fr(m)}[OM.k];return L.sort((x,y)=>OM.d*(k(x)-k(y))||y[3]-x[3])}
+const mon=m=>{const w=m[5].map((v,i)=>[v,i]).filter(x=>x[0]<0).sort((a,b)=>W.includes(b[1])-W.includes(a[1])||a[0]-b[0]);return `<li><a class="c" href="${hr(m[0])}" target="_blank" rel="noopener">${ic(m[8],'👹')}<div><b>${E(m[1]||m[0])}</b><small>Nível ${m[2]}${HI[m[6]]?' · 👑 '+HI[m[6]]:''}${m[3]?' · ⭐ '+nf(m[3])+' XP':''}${m[4]?' · 💰 '+nf(m[4]):''}</small>${m[10]?`<small>📍 ${E(m[10])}</small>`:''}</div><div class="v">${w.map(([v,i])=>`<span${W.includes(i)?'':' class="x"'}>${EL[i]} ${v}%</span>`).join('')||'<span class="x">Sem fraqueza</span>'}</div></a></li>`};
+// NPCs
+const ps=s=>s?s.split(' ').map(x=>{const[a,p]=x.split(':');return[V.np[parseInt(a,36)],+p]}):[];
+const nn=n=>n[1]||n[0],lnp=n=>`<a href="${hr(n[0])}" target="_blank" rel="noopener">${E(nn(n))}</a>`;
+function npcs(){const q=nz($('qn').value.trim()),c=$('ci').value,w=$('nq').value;
+ if(NM=='g')return V.np.filter(n=>(!c||n[2]==c)&&(!q||nz([nn(n),n[0],n[3],n[2]].join(' ')).includes(q))).sort((a,b)=>cmp(nn(a),nn(b)));
+ const s=NM=='v'?-1:1,k=NM=='v'?3:4;const L=[];for(const i of V.it){if(!i[k]||(q&&!nz(i[0]).includes(q)))continue;const p=ps(i[k]).filter(([n])=>(!c||n[2]==c)&&(!w||n[0]==w)).sort((a,b)=>s*(a[1]-b[1]));if(p.length)L.push([i,p])}
+ return L.sort((a,b)=>ON.k=='a'?ON.d*cmp(a[0][0],b[0][0]):ON.d*(a[1][0][1]-b[1][0][1])||cmp(a[0][0],b[0][0]))}
+const npi=([i,p])=>{const t=i[1]===0?i[0]:i[1],b=p[0];return `<li><div class="c">${ic(i[2],'📦')}<div><b>${t?`<a href="${hr(t)}" target="_blank" rel="noopener">${E(i[0])}</a>`:E(i[0])}</b><small>${NM=='v'?(p.length>1?'Quem paga mais':'Quem compra'):(p.length>1?'O mais barato':'Quem vende')}</small></div><div class="pr"><b>💰 ${nf(b[1])}</b> · ${lnp(b[0])} (${E(b[0][2])})${p.length>1?`<details><summary>${p.length>2?'Ver os outros '+(p.length-1):'Ver o outro'}</summary><ul>${p.slice(1).map(x=>`<li>💰 ${nf(x[1])} · ${lnp(x[0])} (${E(x[0][2])})</li>`).join('')}</ul></details>`:''}</div></div></li>`};
+const npn=n=>{const[x,y]=n[4]?n[4].split(','):[],ct=V.ct[n[0]]||[0,0];return `<li><div class="c">${n[4]?`<span class="np k" style="background-position:-${x*40}px -${y*40}px"></span>`:'<span class="ic e k">👤</span>'}<div><b>${lnp(n)}</b><small>📍 ${E(n[2])}</small><small>${E(n[3])}</small></div>${ct[0]||ct[1]?`<div class="nb">${ct[1]?`<button data-g="c" data-w="${E(n[0])}">🛒 O que vende (${ct[1]})</button>`:''}${ct[0]?`<button data-g="v" data-w="${E(n[0])}">💰 O que compra (${ct[0]})</button>`:''}</div>`:''}</div></li>`};
+// comparar
+function comp(){for(const k of[0,1]){const i=D.it[CP[k]];$(k?'ob2':'oa').innerHTML=i?`${ic(i[4],'📦')}<b><a href="${hr(i[0])}" target="_blank" rel="noopener">${E(nm(i))}</a></b><small>Nível ${i[2]} · ${E(D.cats[i[3]])}</small>`:'<small>Escreva o nome e toque nele.</small>'}
+ const A=D.it[CP[0]],B=D.it[CP[1]];if(!A||!B)return '';if(A==B)return '<p class="nt">É o mesmo item dos dois lados. Escolha outro.</p>';
+ const ks=[];for(const i of[A,B])for(let k=0;k<i[6].length;k+=2)if(!ks.includes(i[6][k]))ks.push(i[6][k]);ks.sort((a,b)=>a-b);
+ const ga=[],gb=[];let h='',g=-1;for(const a of ks){const at=D.at[a],x=val(A,a),y=val(B,a);let w=0,df='';
+  if(at[3]){const p=x||0,q=y||0;if(p!=q){w=(p>q)==!at[5]?1:2;if(typeof(x??y)!='number')w=0;else{df='+'+nf(Math.abs(p-q))+at[4];if(at[5])df=nf(Math.abs(p-q))+at[4]+' a menos';if(at[0]!='peso'&&at[0]!='duracao')(w==1?ga:gb).push(at[1])}}}
+  if(at[2]!=g){g=at[2];h+=`<tr><th colspan="3">${D.ga[g][0]} ${D.ga[g][1]}</th></tr>`}
+  const c=(v,z)=>`<td${w==z?' class="bt"':''}>${v==null?'—':E(fv(a,v))}${w==z?`<small>${E(df)}</small>`:''}</td>`;h+=`<tr>${c(x,1)}<td>${E(at[1])}</td>${c(y,2)}</tr>`}
+ const li=(n,l)=>`<li><b>${E(n)}</b> ganha em <b>${l.length}</b>${l.length?`: ${E(l.slice(0,4).join(', '))}${l.length>4?' e mais '+(l.length-4):''}`:''}.</li>`;
+ return `<ul class="rs">${li(nm(A),ga)}${li(nm(B),gb)}</ul>${A[3]!=B[3]?`<p class="nt">⚠️ São tipos diferentes: ${E(D.cats[A[3]])} e ${E(D.cats[B[3]])}.</p>`:''}<table><tr><td><b>${E(nm(A))}</b></td><td>Nível ${A[2]} × ${B[2]}</td><td><b>${E(nm(B))}</b></td></tr>${h}</table><p class="nt">Verde é o melhor em cada linha. Ganhar em mais linhas não quer dizer que o item é melhor: depende da sua classe. Veja <a href="${hr('O que vestir')}">o que vestir</a>.</p>`}
+function sug(k){const q=nz($(k?'cb':'ca').value.trim()),u=$(k?'sb':'sa');if(q.length<2){u.hidden=true;return}
+ const L=D.it.filter(i=>!(i[5]&1)&&nz(nm(i)).includes(q)).sort((a,b)=>nz(nm(b)).startsWith(q)-nz(nm(a)).startsWith(q)||cmp(nm(a),nm(b))).slice(0,12);
+ u.innerHTML=L.map(i=>`<li><button data-p="${k}" data-k="${IX[i[0]]}">${ic(i[4],'📦')}<span>${E(nm(i))}<br><small>Nível ${i[2]} · ${E(D.cats[i[3]])}</small></span></button></li>`).join('')||'<li><small>Nenhum item com esse nome.</small></li>';u.hidden=false}
+// desenhar
+const chip=(o,k,t,a,b)=>`<button data-o="${k}" aria-pressed="${o.k==k}">${t}${o.k==k?': '+(o.d<0?a+' ⬇️':b+' ⬆️'):''}</button>`;
+const G='maior primeiro',Q='menor primeiro';
+function dr(){document.querySelectorAll('.tb button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==T));for(const[k,i]of[['i','fi'],['m','fm'],['n','fn'],['c','fc']])$(i).hidden=T!=k;
  $('se').innerHTML=S.map(a=>`<button data-s="${a}" aria-label="Tirar ${E(D.at[a][1])}">${E(D.at[a][1])} ✕</button>`).join('');$('se').hidden=!S.length;
- $('pop').innerHTML=POP.map(([i,n])=>`<button data-a="${ID[i]}" aria-pressed="${S.includes(ID[i])}">${n}</button>`).join('');$('el').innerHTML=EL.map((n,i)=>`<button data-e="${i}" aria-pressed="${i==e}">${n}</button>`).join('');
- const L=T=='i'?itens():mons();$('n').textContent=!L?'Escolha um bônus, um tipo ou um nome':L.length?L.length+(T=='i'?(L.length>1?' itens':' item'):(L.length>1?' monstros':' monstro')):'Nada com tudo isso. Tire um filtro.';
- $('r').innerHTML=(L||[]).slice(0,N).map(T=='i'?lin:mon).join('');$('mo').hidden=!L||L.length<=N;try{history.replaceState(0,'',lk())}catch(x){}}
-const F={i:['ct','nv','qi'],m:['n1','n2','hi','fa','rg','qm','om']};
-const lk=()=>{const p=new URLSearchParams();if(T=='i'&&S.length)p.set('b',S.map(a=>D.at[a][0]).join('.'));if(T=='m'&&e>=0)p.set('e',e);F[T].forEach(i=>{const v=$(i).value;if(i=='hi'?v!='0':i=='om'?v!='x':v!=='')p.set(i,i=='ct'?D.cats[v]:i=='rg'?D.regs[v]:i=='fa'?D.tps[v]:v)});const s=p.toString();return location.href.split('#')[0]+(T=='m'?'#monstros':'#itens')+(s?'&'+s:'')};
-function ha(){const h=location.hash.slice(1);T=/^monstros/.test(h)?'m':'i';const p=new URLSearchParams(h.replace(/^(monstros|itens)&?/,''));S=(p.get('b')||'').split('.').map(x=>ID[x]).filter(x=>x!=null).slice(0,3);e=p.has('e')?+p.get('e'):-1;
- for(const i of [...F.i,...F.m]){let v=p.has(i)?p.get(i):i=='hi'?(p.size?'0':'0'):i=='om'?'x':'';if(i=='ct'&&v)v=D.cats.indexOf(v);if(i=='rg'&&v)v=D.regs.indexOf(v);if(i=='fa'&&v)v=D.tps.indexOf(v);$(i).value=v<0?'':v}}
-const to=t=>{const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1c0f12;color:#fff;padding:11px 16px;border-radius:10px;font-weight:700';document.body.append(d);setTimeout(()=>d.remove(),2000)};
-document.addEventListener('click',x=>{const b=x.target.closest('button');if(!b||!D)return;const d=b.dataset;if(b.id=='mo'){N+=40;return dr()}N=30;
- if(d.t)T=d.t;else if(d.a){const a=+d.a,i=S.indexOf(a);if(i>=0)S.splice(i,1);else if(S.length<3)S.push(a);else return to('Já tem 3. Tire um primeiro.')}else if(d.s)S=S.filter(a=>a!=d.s);else if(d.e)e=e==d.e?-1:+d.e;
- else if(b.id=='lp'){S=[];e=-1;F[T].forEach(i=>$(i).value=i=='hi'?'0':i=='om'?'x':'')}else if(b.id=='cp'){const t=lk();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>to('Link copiado!'),()=>prompt('Copie o link:',t));return}dr()});
+ $('pop').innerHTML=POP.map(([i,n])=>`<button data-a="${ID[i]}" aria-pressed="${S.includes(ID[i])}">${n}</button>`).join('');$('el').innerHTML=EL.map((n,i)=>`<button data-e="${i}" aria-pressed="${W.includes(i)}">${n}</button>`).join('');
+ $('em').hidden=W.length<2;$('em').innerHTML=[['a','Fraco contra todos'],['o','Basta ser fraco contra um']].map(([k,t])=>`<button data-m="${k}" aria-pressed="${MO==k}">${t}</button>`).join('');
+ $('nm').innerHTML=[['v','💰 Vender um item'],['c','🛒 Comprar um item'],['g','🧙 Achar um NPC']].map(([k,t])=>`<button data-g="${k}" aria-pressed="${NM==k}">${t}</button>`).join('');$('wn').hidden=NM=='g';$('ql').textContent=NM=='g'?'Nome ou o que ele faz':'Nome do item';
+ $('rc').innerHTML='';let L=null,f,t,o='';
+ if(T=='i'){L=itens();f=lin;t=['item','itens'];ord();if(L)o=S.map((a,k)=>D.at[a][3]?chip(OI,'s'+k,E(D.at[a][1]),G,Q):'').join('')+chip(OI,'n','📊 Nível',G,Q)+chip(OI,'a','🔤 Nome','de Z a A','de A a Z')}
+ if(T=='m'){L=mons();f=mon;t=['monstro','monstros'];o=chip(OM,'x','⭐ XP','mais primeiro','menos primeiro')+chip(OM,'g','💰 Ouro','mais primeiro','menos primeiro')+chip(OM,'n','📊 Nível',G,Q)+chip(OM,'f','🎯 Fraqueza','mais fraco primeiro','menos fraco primeiro')}
+ if(T=='n'){if(!V){$('n').textContent='Abrindo…';$('r').innerHTML='';$('or').innerHTML='';$('mo').hidden=true;gn();return}L=npcs();f=NM=='g'?npn:npi;t=NM=='g'?['NPC','NPCs']:['item','itens'];if(NM!='g')o=chip(ON,'p','💰 Preço',G,Q)+chip(ON,'a','🔤 Nome','de Z a A','de A a Z')}
+ $('or').innerHTML=o&&L&&L.length>1?'<span>Ordem:</span>'+o:'';$('or').hidden=!(o&&L&&L.length>1);
+ if(T=='c'){$('rc').innerHTML=comp();$('n').textContent=CP[0]!=null&&CP[1]!=null?'Lado a lado':'Escolha os dois itens'}else $('n').textContent=!L?'Escolha um bônus, um tipo ou um nome':L.length?nf(L.length)+' '+t[+(L.length>1)]:'Nada com tudo isso. Tire um filtro.';
+ $('r').innerHTML=(L||[]).slice(0,N).map(f).join('');$('mo').hidden=!L||L.length<=N;try{history.replaceState(0,'',lk())}catch(x){}}
+const F={i:['ct','nv','qi'],m:['n1','n2','hi','fa','rg','pm','qm'],n:['qn','ci','nq'],c:[]},H={i:'#itens',m:'#monstros',n:'#npcs',c:'#comparar'};
+const lk=()=>{const p=new URLSearchParams();if(T=='i'){if(S.length)p.set('b',S.map(a=>D.at[a][0]).join('.'));if(S.length&&(OI.k!='s0'||OI.d!=(D.at[S[0]][5]?1:-1))||!S.length&&(OI.k!='n'||OI.d>0))p.set('o',OI.k+(OI.d>0?'+':'-'))}if(T=='m'){if(W.length)p.set('e',W.join('.'));if(W.length>1&&MO=='o')p.set('q','1');if(OM.k!='x'||OM.d>0)p.set('o',OM.k+(OM.d>0?'+':'-'))}if(T=='n'){if(NM!='v')p.set('g',NM);if(ON.k!='p'||ON.d>0)p.set('o',ON.k+(ON.d>0?'+':'-'))}if(T=='c')CP.forEach((x,k)=>x!=null&&p.set('ab'[k],D.it[x][0]));
+ F[T].forEach(i=>{const v=$(i).value;if(i=='hi'?v!='0':v!=='')p.set(i,i=='ct'?D.cats[v]:i=='rg'?D.regs[v]:i=='fa'?D.tps[v]:v)});const s=p.toString();return location.href.split('#')[0]+H[T]+(s?'&'+s:'')};
+function ha(){const h=location.hash.slice(1),r=(h.match(/^(monstros|npcs|comparar)/)||[])[1];T={monstros:'m',npcs:'n',comparar:'c'}[r]||'i';const p=new URLSearchParams(h.replace(/^(monstros|itens|npcs|comparar)&?/,''));
+ S=(p.get('b')||'').split('.').map(x=>ID[x]).filter(x=>x!=null).slice(0,3);W=p.has('e')?p.get('e').split('.').map(Number).filter(x=>EL[x]):[];MO=p.get('q')?'o':'a';NM=p.get('g')||'v';
+ const o=p.get('o')||'',q=o?{k:o.slice(0,-1),d:/[+ ]$/.test(o)?1:-1}:0;OI=T=='i'&&q||(S.length?{k:'s0',d:D.at[S[0]][5]?1:-1}:{k:'n',d:-1});OM=T=='m'&&q&&'xgnf'.includes(q.k)?q:{k:'x',d:-1};ON=T=='n'&&q||{k:'p',d:-1};
+ if(T=='c')CP=['a','b'].map(k=>IX[p.get(k)]??null);
+ if(V)L0={};else L0={ci:p.get('ci'),nq:p.get('nq')};
+ for(const i of [...F.i,...F.m,...F.n]){let v=p.has(i)?p.get(i):i=='hi'?'0':'';if(i=='ct'&&v)v=D.cats.indexOf(v);if(i=='rg'&&v)v=D.regs.indexOf(v);if(i=='fa'&&v)v=D.tps.indexOf(v);$(i).value=v<0?'':v}}
+const to=t=>{const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1c0f12;color:#fff;padding:11px 16px;border-radius:10px;font-weight:700;z-index:9;text-align:center;max-width:92vw';document.body.append(d);setTimeout(()=>d.remove(),2600)};
+const flip=(o,k,d)=>o.k==k?{k,d:-o.d}:{k,d};
+document.addEventListener('click',x=>{const b=x.target.closest('button');if(!x.target.closest('.sd')){$('sa').hidden=$('sb').hidden=true}if(!b||!D)return;const d=b.dataset;if(b.id=='mo'){N+=40;return dr()}N=30;
+ if(d.t)T=d.t;else if(d.a){const a=+d.a,i=S.indexOf(a);if(i>=0)S.splice(i,1);else if(S.length<3)S.push(a);else return to('Já tem 3. Tire um primeiro.');OI={k:'s0',d:S.length&&D.at[S[0]][5]?1:-1}}else if(d.s){S=S.filter(a=>a!=d.s);OI={k:'s0',d:S.length&&D.at[S[0]][5]?1:-1}}
+ else if(d.e){const e=+d.e;W=W.includes(e)?W.filter(q=>q!=e):[...W,e].sort()}else if(d.m)MO=d.m;
+ else if(d.o){if(T=='i')OI=flip(OI,d.o,d.o=='a'||(d.o[0]=='s'&&D.at[S[+d.o[1]]][5])?1:-1);if(T=='m')OM=flip(OM,d.o,-1);if(T=='n')ON=flip(ON,d.o,d.o=='a'?1:NM=='v'?-1:1)}
+ else if(d.g){NM=d.g;ON={k:'p',d:NM=='v'?-1:1};if(d.w){$('nq').value=d.w;$('qn').value='';$('ci').value='';ON={k:'a',d:1};$('fn').scrollIntoView({block:'start'})}else if(NM=='g')$('nq').value=''}
+ else if(d.p!=null){CP[+d.p]=+d.k;$(+d.p?'cb':'ca').value='';$(+d.p?'sb':'sa').hidden=true}
+ else if(d.k!=null){const k=+d.k;if(CP[0]==null||CP[1]!=null){CP=[k,null];return to('⚖️ Primeiro item escolhido. Toque na balança do outro.')}if(CP[0]==k)return to('Escolha outro item para comparar.');CP[1]=k;T='c';scrollTo(0,0)}
+ else if(b.id=='lp'){if(T=='i'){S=[];OI={k:'n',d:-1}}if(T=='m'){W=[];MO='a';OM={k:'x',d:-1}}if(T=='n')ON={k:'p',d:NM=='v'?-1:1};if(T=='c')CP=[null,null];F[T].forEach(i=>$(i).value=i=='hi'?'0':'')}else if(b.id=='cp'){const t=lk();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>to('Link copiado!'),()=>prompt('Copie o link:',t));return}else return;dr()});
 $('ob').onchange=()=>{const a=$('ob').value;$('ob').value='';if(a==='')return;if(S.includes(+a))return;if(S.length>2)return to('Já tem 3. Tire um primeiro.');S.push(+a);N=30;dr()};
-[...F.i,...F.m].forEach(i=>$(i).addEventListener($(i).tagName=='SELECT'?'change':'input',()=>{N=30;D&&dr()}));
-function ab(d){D=d;ID={};D.at.forEach((a,i)=>ID[a[0]]=i);$('ob').innerHTML='<option value="">Ver todos os bônus…</option>'+D.ga.map((g,k)=>`<optgroup label="${g[0]} ${g[1]}">${D.at.map((a,i)=>a[2]==k?`<option value="${i}">${E(a[1])}</option>`:'').join('')}</optgroup>`).join('');
+[...F.i,...F.m,...F.n].forEach(i=>$(i).addEventListener($(i).tagName=='SELECT'?'change':'input',()=>{N=30;D&&dr()}));
+[0,1].forEach(k=>{const i=$(k?'cb':'ca');i.oninput=i.onfocus=()=>D&&sug(k)});
+function ab(d){D=d;ID={};IX={};D.at.forEach((a,i)=>ID[a[0]]=i);D.it.forEach((a,i)=>IX[a[0]]=i);$('ob').innerHTML='<option value="">Ver todos os bônus…</option>'+D.ga.map((g,k)=>`<optgroup label="${g[0]} ${g[1]}">${D.at.map((a,i)=>a[2]==k?`<option value="${i}">${E(a[1])}</option>`:'').join('')}</optgroup>`).join('');
  $('ct').innerHTML='<option value="">Todos</option>'+D.cats.map((c,i)=>c=='Tutorial'?'':`<option value="${i}">${c}</option>`).join('');$('fa').innerHTML='<option value="">Todas</option>'+D.tps.map((c,i)=>`<option value="${i}">${c}</option>`).join('');$('rg').innerHTML='<option value="">Todas</option>'+D.regs.map((c,i)=>[c,i]).sort((a,b)=>a[0].localeCompare(b[0])).map(([c,i])=>`<option value="${i}">${c}</option>`).join('');ha();dr()}
+function an(d){V=d;V.ct={};V.np.forEach(n=>V.ct[n[0]]=[0,0]);for(const i of V.it){ps(i[3]).forEach(x=>V.ct[x[0][0]][0]++);ps(i[4]).forEach(x=>V.ct[x[0][0]][1]++)}
+ const c=$('ci').value||L0.ci||'',q=$('nq').value||L0.nq||'';$('ci').innerHTML='<option value="">Todas</option>'+[...new Set(V.np.map(n=>n[2]))].sort(cmp).map(x=>`<option>${E(x)}</option>`).join('');$('nq').innerHTML='<option value="">Todos</option>'+V.np.filter(n=>V.ct[n[0]].some(Boolean)).sort((a,b)=>cmp(nn(a),nn(b))).map(n=>`<option value="${E(n[0])}">${E(nn(n))} (${E(n[2])})</option>`).join('');$('ci').value=c;$('nq').value=q;L0={};if(T=='n')dr()}
 window.onhashchange=()=>{if(D){ha();dr()}};
-(async()=>{let g;try{g=localStorage.getItem('busc1')}catch(x){}if(g)try{ab(JSON.parse(g))}catch(x){g=null}
- for(let k=0;k<3;k++)try{const u=WK+'api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&formatversion=2&origin=*&maxage=1800&smaxage=1800&titles='+encodeURIComponent('Módulo:Buscador/dados');const j=await(await fetch(u)).json(),s=j.query.pages[0].revisions[0].slots.main.content,t=s.slice(s.indexOf('[==[')+4,s.lastIndexOf(']==]'));if(t!=g){const d=JSON.parse(t);if(!g)ab(d);else{const h=location.hash;ab(d)}try{localStorage.setItem('busc1',t)}catch(x){}}return}catch(x){await new Promise(r=>setTimeout(r,1500))}
- if(!g)$('n').textContent='Não consegui abrir agora. Espere um pouco e abra de novo.'})();
+async function ler(t,k,f){let g;try{g=localStorage.getItem(k)}catch(x){}if(g)try{f(JSON.parse(g))}catch(x){g=null}
+ for(let z=0;z<3;z++)try{const u=WK+'api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&formatversion=2&origin=*&maxage=1800&smaxage=1800&titles='+encodeURIComponent(t);const j=await(await fetch(u)).json(),s=j.query.pages[0].revisions[0].slots.main.content,c=s.slice(s.indexOf('[==[')+4,s.lastIndexOf(']==]'));if(c!=g){f(JSON.parse(c));try{localStorage.setItem(k,c)}catch(x){}}return}catch(x){await new Promise(r=>setTimeout(r,1500))}
+ if(!g)$('n').textContent='Não consegui abrir agora. Espere um pouco e abra de novo.'}
+let gg=0;function gn(){if(gg)return;gg=1;ler('Módulo:Buscador/npcs','busn1',an).then(()=>{if(!V)gg=0})}
+ler('Módulo:Buscador/dados','busc2',ab);
 </script></body></html>
