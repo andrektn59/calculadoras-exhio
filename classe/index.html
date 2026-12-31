@@ -51,7 +51,10 @@ const Q=[
 const NM={p:'⚔️ Luta de perto',l:'🏹 Luta de longe',m:'🔮 Usa magia'};
 const S=document.getElementById('s'),B=document.getElementById('b');let A=[];
 const f=x=>String(x).replace('.',',');
-function score(c,a){let s=0;if(a[0]!='x')s+=c.w[a[0]];s+={b:Math.max(c.u,c.a),d:c.d,s:c.s,c:c.c}[a[1]]*1.3;s+={v:Math.min(c.v,20)/5,m:Math.min(c.m,40)/10,r:Math.min(c.rv,12)/3,x:0}[a[2]];s+={u:c.u,a:c.a,x:(c.u+c.a)/2}[a[3]]*.8;s+={f:c.f*1.5,x:3,h:(6-c.f)*.9}[a[4]];return s+c.th[a[5]]}
+const RL=(c,a)=>({b:a[3]=='u'?c.u:a[3]=='a'?c.a:Math.max(c.u,c.a),d:c.d,s:c.s,c:c.c}[a[1]]);
+function score(c,a){let s=RL(c,a)*(a[1]=='b'?2.6:3.8);s+={v:Math.min(c.v,20)/5,m:Math.min(c.m,40)/10,r:Math.min(c.rv,12)/3,x:0}[a[2]]*.7;s+={u:c.u,a:c.a,x:(c.u+c.a)/2}[a[3]]*.8;s+={f:c.f*1.5,x:3,h:(6-c.f)*.9}[a[4]];return s+c.th[a[5]]*.8}
+/* o jeito de lutar e obrigatorio: quem escolhe magia so recebe classe de magia */
+const pick=a=>C.filter(c=>a[0]=='x'||c.w[a[0]]==5).map(c=>[score(c,a),c]).sort((x,y)=>y[0]-x[0]).slice(0,3).map(x=>x[1]);
 function why(c,a){const r=[];if(a[0]!='x'&&c.w[a[0]])r.push(NM[a[0]]);
 const n={b:['💥 Dano',Math.max(c.u,c.a)],d:['🛡️ Defesa',c.d],s:['💚 Suporte',c.s],c:['🕸️ Controle',c.c]}[a[1]];if(n[1]>=3&&!(a[1]=='b'&&a[3]!='x'))r.push(n[0]+' '+n[1]+' de 5');
 if(a[2]=='v'&&c.v>=10)r.push('❤️ +'+c.v+' de vida por nível');if(a[2]=='m'&&c.m>=20)r.push('🔷 +'+c.m+' de mana por nível');if(a[2]=='r'&&c.rv>=5)r.push('💗 Recupera '+c.rv+' de vida');
@@ -64,8 +67,8 @@ function ask(){const i=A.length;B.style.width=i/6*100+'%';const [q,o]=Q[i];
 S.innerHTML='<p class="n">Pergunta '+(i+1)+' de 6</p><h2 tabindex="-1">'+q+'</h2><div class="op">'+o.map(x=>'<button class="o" data-k="'+x[0]+'"><span>'+x[1]+'</span><span><b>'+x[2]+'</b>'+(x[3]?'<small>'+x[3]+'</small>':'')+'</span></button>').join('')+'</div>'+(i?'<div class="pe"><button class="bt" id="v">← Voltar</button></div>':'');
 S.querySelectorAll('.o').forEach(b=>b.onclick=()=>{A.push(b.dataset.k);A.length==6?res():ask();topo()});const v=document.getElementById('v');if(v)v.onclick=()=>{A.pop();ask()}}
 function res(){B.style.width='100%';history.replaceState(null,'','#'+A.join('-'));
-const r=C.map(c=>[score(c,A),c]).sort((x,y)=>y[0]-x[0]).slice(0,3).map(x=>x[1]);const M=['🥇','🥈','🥉'];
-S.innerHTML='<h2>As 3 que mais combinam com você</h2>'+r.map((c,i)=>'<div class="c'+(i?'':' p')+'"><div class="st"><div class="sp" role="img" aria-label="'+c.n+'" style="background-position:-'+c.i%6*72+'px -'+Math.floor(c.i/6)*72+'px"></div>'+M[i]+'</div><div class="t"><h3>'+c.n+' <small>'+c.r.join(', ').replace('Morto Vivo','Morto-vivo')+'</small></h3><p>'+c.t+'</p><ul class="w">'+why(c,A).map(x=>'<li>'+x+'</li>').join('')+'</ul><a href="'+url(c.n)+'">Ver a classe '+c.n+' ➜</a></div></div>').join('')+
+const r=pick(A);const nt=RL(r[0],A)<=2?'<p>⚠️ '+{l:'Quem luta de longe',p:'Quem luta de perto',m:'Quem usa magia',x:'Essa mistura'}[A[0]]+' não é forte em '+{b:'dano',d:'segurar na frente',s:'ajudar os amigos',c:'atrapalhar os monstros'}[A[1]]+'. Estas são as mais perto do que você pediu.</p>':'';const M=['🥇','🥈','🥉'];
+S.innerHTML='<h2>As 3 que mais combinam com você</h2>'+nt+r.map((c,i)=>'<div class="c'+(i?'':' p')+'"><div class="st"><div class="sp" role="img" aria-label="'+c.n+'" style="background-position:-'+c.i%6*72+'px -'+Math.floor(c.i/6)*72+'px"></div>'+M[i]+'</div><div class="t"><h3>'+c.n+' <small>'+c.r.join(', ').replace('Morto Vivo','Morto-vivo')+'</small></h3><p>'+c.t+'</p><ul class="w">'+why(c,A).map(x=>'<li>'+x+'</li>').join('')+'</ul><a href="'+url(c.n)+'">Ver a classe '+c.n+' ➜</a></div></div>').join('')+
 '<div class="pe"><button class="bt go" id="cp">Copiar para o WhatsApp</button><button class="bt" id="again">Fazer de novo</button><a class="bt" href="https://servidorexhio.fandom.com/pt-br/wiki/Top_3_das_classes">Comparar as 23</a></div>';
 document.getElementById('again').onclick=()=>{A=[];history.replaceState(null,'',location.pathname);ask();topo()};
 document.getElementById('cp').onclick=async e=>{const t='As classes do Exhio que combinam comigo:\n'+r.map((c,i)=>M[i]+' '+c.n).join('\n')+'\n\nFaça o seu teste: '+location.origin+location.pathname;try{await navigator.clipboard.writeText(t);e.target.textContent='Copiado ✓'}catch(_){prompt('Copie o texto:',t)}}}
