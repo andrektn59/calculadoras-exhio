@@ -22,7 +22,7 @@ button:hover{background:#ffffff14}:focus-visible{outline:3px solid var(--go);out
 #to a{flex:none;height:100%;display:flex;align-items:center;padding:0 14px;background:var(--red);color:var(--cr);text-decoration:none;font-weight:700}
 #to input{flex:1;height:100%;border:0;background:none;padding:0 12px;outline-offset:-3px}#to input::placeholder{color:var(--mu)}
 #xy{left:12px;bottom:12px;display:flex;gap:12px;padding:6px 12px;font-variant-numeric:tabular-nums}#xy i{font-style:normal;color:var(--go);font-weight:700;margin-right:4px;font-size:13px}
-#la.o{width:236px}#la{left:12px;top:216px;width:150px;padding:0;overflow:hidden}#la>button{width:100%;text-align:left;padding:0 12px;font-weight:500}
+#ll,#lo{scrollbar-width:thin;scrollbar-color:#7a4a3c transparent}#la.o{width:252px}#la{left:12px;top:216px;width:150px;padding:0;overflow:hidden}#la>button{width:100%;text-align:left;padding:0 12px;font-weight:500}
 #ll{padding:0 6px 8px;max-height:calc(100vh - 384px);overflow:auto}#ll label{display:flex;align-items:center;gap:8px;min-height:34px;padding:0 6px;border-radius:8px;cursor:pointer;font-size:15px}#ll label:hover{background:#ffffff14}
 #ll input{width:18px;height:18px;accent-color:var(--go);margin:0;flex:none}#ll em{width:14px;height:14px;border-radius:50%;border:2px solid #fff;flex:none}
 #ll .l{flex:none;min-height:34px;min-width:40px;border-left:1px solid var(--b);font-size:14px;color:var(--go)}#ll .w{display:flex;align-items:center}#ll .w label{flex:1}
@@ -38,7 +38,7 @@ button:hover{background:#ffffff14}:focus-visible{outline:3px solid var(--go);out
 #cd h2{margin:0 40px 2px 0;font-size:19px;line-height:1.2}#cd p{margin:0 0 4px;color:var(--mu);font-size:15px}#cd .x{position:absolute;right:4px;top:4px;font-size:20px}
 #cd .r{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#cd .r>*{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--b);text-decoration:none;color:var(--cr);font-weight:500}#cd .r a{background:var(--red)}
 #ms{left:50%;top:70px;transform:translateX(-50%);padding:8px 14px;z-index:6;background:var(--cr);color:#2a1510}
-@media(max-width:700px){#fl{width:92px}#la{width:130px;top:212px}#la.o{width:236px}#xy{bottom:12px;font-size:14px;gap:9px}#cd{bottom:56px}#li{left:12px;right:12px;width:auto;top:auto;bottom:12px;height:min(62vh,520px);z-index:7}}
+@media(max-width:700px){#fl{width:92px}#la{width:130px;top:212px}#la.o{width:246px}#xy{bottom:12px;font-size:14px;gap:9px}#cd{bottom:56px}#li{left:12px;right:12px;width:auto;top:auto;bottom:12px;height:min(62vh,520px);z-index:7}}
 @media(max-height:560px){#la{left:136px;top:68px}#ll{max-height:calc(100vh - 224px)}#li{top:12px;height:auto}}
 </style></head><body>
 <canvas id="c" tabindex="0" aria-label="Mapa do Exhio. Arraste para mover, toque em um ponto para marcar."></canvas>
@@ -125,10 +125,10 @@ l.append(E('h3','Tamanho dos ícones'),g([['Menor',.7],['Médio',1],['Maior',1.5
 for(const [k,n,c] of CAT){const w=E('div',null,{className:'w'}),a=E('label'),i=E('input',null,{type:'checkbox',checked:!off.has(k)}),d=E('em');d.style.background=c;i.onchange=()=>{i.checked?off.delete(k):off.add(k);ls('off',[...off]);draw()};a.append(i,d,n);w.append(a);if(k!=='pas'){const b=E('button','Lista',{className:'l',onclick:()=>lista(k)});b.setAttribute('aria-label','Lista: '+n);w.append(b)}l.append(w)}
 l.append(g([['Marcar tudo',1],['Limpar',0]],x=>{off=new Set(x?[]:CAT.map(c=>c[0]));ls('off',[...off])}))}
 let lc='';function lista(c){lc=c;sel='';$('li').hidden=false;$('lt').textContent=NOM[c];$('lf').value='';$('lf').placeholder='Filtrar '+NOM[c].toLowerCase().split(',')[0];$('lf').setAttribute('aria-label',$('lf').placeholder);
-const q=c==='che'?CH.filter(a=>a[4]===1).map(a=>a[5][2]):M.filter(m=>m.c===c).map(m=>m.z),D=$('ld');D.textContent='';D.append(E('option','Todos os andares',{value:''}));for(const z of FO){const n=q.filter(a=>a===z).length;if(n)D.append(E('option',fn(z)+' ('+n+')',{value:z}))}
+const q=c==='che'?CH.filter(a=>a[4]===1).map(a=>a[5][2]):M.filter(m=>m.c===c).map(m=>m.z),D=$('ld');D.textContent='';D.append(E('option','Todo andar',{value:''}));for(const z of FO){const n=q.filter(a=>a===z).length;if(n)D.append(E('option',fn(z)+' ('+n+')',{value:z}))}
 if(off.delete(c))salva();so();encher();if(innerWidth<760&&!$('ll').hidden)$('lb').click()}
 const so1=()=>CAT.every(c=>(c[0]===lc)!==off.has(c[0]));
-function so(){$('ls').textContent=so1()?'Mostrar tudo':'Só estes no mapa'}
+function so(){$('ls').textContent=so1()?'Mostrar tudo':'Mostrar só eles'}
 $('ls').onclick=()=>{off=new Set(so1()?['pas']:CAT.map(c=>c[0]).filter(c=>c!==lc));salva();so()};
 function encher(){const q=norm($('lf').value.trim()),z=$('ld').value,O=$('lo');O.textContent='';O.scrollTop=0;
 const item=(m,sub,lv)=>{const b=E('button'),s=E('span',m.t);if(sub)s.append(E('small',sub));b.append(s);if(lv)b.append(E('em','nv. '+lv));if(sel===m.t+m.x+m.z)b.className='s';b.onclick=()=>{sel=m.t+m.x+m.z;O.querySelector('.s')?.classList.remove('s');b.className='s';if(innerWidth<760)$('li').hidden=true;go(Math.floor(m.x),Math.floor(m.y),m.z,Math.max(v.s,m.c==='cid'?3:5));card(m)};O.append(b)};
